@@ -140,7 +140,7 @@
 <div class="container">
 
 <h1>Reviso Privacy Policy</h1>
-<span class="last-updated">Last updated: August 3, 2026</span>
+<span class="last-updated">Last updated: August 21, 2026</span>
 <p class="subtitle">
   Publisher: Reviso<br>
   Contact: <a href="mailto:studywithreviso@gmail.com">studywithreviso@gmail.com</a><br>
@@ -153,14 +153,16 @@
 
 <p>Reviso is the publisher of the Reviso flashcard and study application (the <strong>"App"</strong>). This Privacy Policy explains what information the App and its service providers collect, why it is used, where it is stored, when it is shared, and the choices available to you.</p>
 
-<p>The App is intended only for people who are at least 18 years old. This policy applies to the App, its Railway-hosted backend, and the account, AI, advertising, analytics, and backup features described below.</p>
+<p>The App is intended for people who are at least 13 years old. This policy applies to the App, its Railway-hosted backend, and the account, AI, advertising, analytics, and backup features described below.</p>
 
 <h2>2. Information We Collect and Store</h2>
 
 <h3>2.1 Account and profile information</h3>
 <p>When you sign in with Google through Firebase Authentication, we receive your email address, display name, Google profile photo URL, sign-in provider information, and a Firebase user ID (UID). Firebase and Google also process authentication tokens and security metadata needed to sign you in. A profile image you choose inside the App is stored locally on your device.</p>
 
-<p>You may provide a school or institution name, daily study goal, preferred study time, and onboarding answers such as subject, experience, study goal, study challenge, and how you heard about Reviso. Completion and update timestamps are also recorded.</p>
+<p>During profile setup, the App asks for your date of birth to determine whether you are under 13, a teen aged 13 through 17, or an adult aged 18 or older. The exact date of birth is used in memory for this check and is not stored, uploaded, included in backups, or shared with advertising or analytics providers. Only a versioned teen or adult audience classification is stored locally on the device for your UID.</p>
+
+<p>You may provide a school or institution name, daily study goal, and preferred study time. The App records profile, setup, and activation completion state and timestamps. Accounts that used earlier App versions may also retain previously supplied onboarding answers until account deletion.</p>
 
 <h3>2.2 Study data and data stored on your device</h3>
 <p>The App stores its main study data locally in an SQLite database. This includes:</p>
@@ -171,7 +173,7 @@
   <li>Review logs, daily study statistics, streak and goal progress, and records used to keep deletions consistent across backup and restore operations</li>
 </ul>
 
-<p>The App also stores ordinary preferences and operational data on your device, such as theme, reminders and notification schedules, daily goal, school name, study time, onboarding state, profile-image path, cached credit information, pending reward-intent identifiers, backup timestamps, and temporary files. Typed answers are used during a review and are sent off the device only when you request AI scoring. Images are accessed only when you select or capture one for a feature that needs it.</p>
+<p>The App also stores ordinary preferences and operational data on your device, such as theme, reminders and notification schedules, daily goal, school name, study time, setup and activation state, the teen or adult audience classification, profile-image path, cached credit information, pending reward-intent identifiers, backup timestamps, and temporary files. Typed answers are used during a review and are sent off the device only when you request AI scoring. Images are accessed only when you select or capture one for a feature that needs it.</p>
 
 <h3>2.3 Cloud Firestore and backend records</h3>
 <p>Reviso uses Cloud Firestore for the following UID-linked records:</p>
@@ -196,13 +198,14 @@
 <p>The backup is <strong>not encrypted by the App</strong>. Google may apply its own transport and storage protections, but gzip is compression, not encryption. The Reviso backend cannot access your Drive backups; access is performed by the App using the Drive authorization you grant. Backups can remain in Google Drive after uninstalling the App unless they are separately deleted.</p>
 
 <h3>2.6 Analytics, device, and advertising data</h3>
-<p>Firebase Analytics may collect an app-instance identifier, the Firebase UID set after sign-in, app and device information, approximate location derived from network information, sessions, screens, and events. Events include sign-in and onboarding, deck and card creation, review activity and ratings, streaks and goals, AI feature use and scores, ad interactions, notification interactions, credits, and backup or restore activity. These events can include numeric identifiers and counts, but Reviso does not intentionally send flashcard text or typed answer text as analytics event parameters.</p>
+<p>For users classified as adults, Firebase Analytics may collect an app-instance identifier, the Firebase UID set after sign-in, app and device information, approximate location derived from network information, sessions, screens, and events. Events include sign-in and setup, deck and card creation, review activity and ratings, streaks and goals, AI feature use and scores, ad interactions, notification interactions, credits, and backup or restore activity. These events can include numeric identifiers and counts, but Reviso does not intentionally send flashcard text or typed answer text as analytics event parameters. Analytics collection remains disabled before audience classification and for users classified as teens.</p>
 
-<p>Google AdMob and its SDKs may process IP address, advertising or app identifiers, device and app information, diagnostic data, consent signals, and ad requests, impressions, clicks, video completion, and reward events. For rewarded ads, Google sends server-side verification data to Reviso so the backend can validate the reward and prevent duplicate or fraudulent credit claims.</p>
+<p>Google AdMob and its SDKs may process IP address, advertising or app identifiers, device and app information, diagnostic data, consent signals, and ad requests, impressions, clicks, video completion, and reward events. For users classified as teens, the App requests age-restricted, non-personalized ads and limits ad content to a G rating. For rewarded ads, Google sends server-side verification data to Reviso so the backend can validate the reward and prevent duplicate or fraudulent credit claims.</p>
 
 <h2>3. Why We Use Information</h2>
 <ul>
   <li>Authenticate accounts and keep account access secure</li>
+  <li>Confirm age eligibility and apply teen or adult privacy, analytics, and advertising settings without retaining the exact date of birth</li>
   <li>Provide flashcards, reviews, spaced-repetition scheduling, reminders, settings, and cross-device account preferences</li>
   <li>Process AI scoring and image-to-flashcard requests and return generated results</li>
   <li>Operate credits, rewarded ads, server-side reward verification, abuse prevention, and deletion suppression</li>
@@ -236,14 +239,14 @@
     </tr>
     <tr>
       <td>Google Analytics for Firebase</td>
-      <td>UID, app-instance identifier, device and app data, approximate region, screens, sessions, and usage events</td>
-      <td>Analytics, diagnostics, and product improvement</td>
+      <td>For adult users, UID, app-instance identifier, device and app data, approximate region, screens, sessions, and usage events</td>
+      <td>Adult-user analytics, diagnostics, and product improvement; collection is disabled for teen users</td>
       <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></td>
     </tr>
     <tr>
       <td>Google AdMob and User Messaging Platform (UMP)</td>
       <td>Identifiers, IP address, device and app data, consent signals, ad interactions, and reward-verification callback data</td>
-      <td>Ads, privacy choices, measurement, rewards, and fraud prevention</td>
+      <td>Ads, privacy choices, measurement, rewards, and fraud prevention; teen requests are age-restricted, non-personalized, and limited to G-rated content</td>
       <td><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google advertising information</a></td>
     </tr>
     <tr>
@@ -279,7 +282,9 @@
 <h2>6. Advertising and Privacy Choices</h2>
 <p>The App uses AdMob interstitial ads at transition points and optional rewarded ads that provide credits after successful verification. Declining a rewarded ad does not remove ordinary study access, although no reward is issued.</p>
 
-<p>Where required, Google's User Messaging Platform (UMP) presents or manages privacy and consent choices that govern how AdMob may serve ads. You can revisit available privacy choices in the App when that option is required and available. You can also use Android's advertising privacy and ad-personalization controls. Depending on your choice and region, ads may be personalized or non-personalized; ads may still appear after you decline personalization.</p>
+<p>For users classified as teens, the App configures AdMob and UMP for under-age-of-consent treatment, requests non-personalized ads, and limits ad content to a G rating. Teen users do not receive personalized advertising from the App.</p>
+
+<p>For adults, where required, Google's User Messaging Platform (UMP) presents or manages privacy and consent choices that govern how AdMob may serve ads. You can revisit available privacy choices in the App when that option is required and available. You can also use Android's advertising privacy and ad-personalization controls. Depending on your choice and region, ads may be personalized or non-personalized; ads may still appear after you decline personalization.</p>
 
 <h2>7. Storage, Security, and International Processing</h2>
 <p>Study content is primarily stored on your device. Account and operational records are stored with Firebase; the backend runs on Railway; AI content is processed through OpenRouter and downstream providers; analytics and ads are processed by Google; and authorized backups are stored in your Google Drive account.</p>
@@ -289,7 +294,7 @@
 <p>These providers may process information in India, the United States, or other countries where they operate. Data-protection rules can differ between countries. Providers apply their own transfer mechanisms and safeguards as described in their policies.</p>
 
 <h2>8. Retention and Deletion</h2>
-<p><strong>Local data.</strong> Study data, preferences, profile files, and caches remain on the device until you remove them, complete in-app account deletion, clear app data, or uninstall the App. Uninstalling ordinarily clears Reviso's local app data only; it does not delete your Firebase account, Firestore/backend records, Analytics data, or Drive backups.</p>
+<p><strong>Local data.</strong> Study data, preferences, the teen or adult audience classification, profile files, and caches remain on the device until you remove them, sign out using the App's data-clearing flow, complete in-app account deletion, clear app data, or uninstall the App. The exact date of birth is never retained. Uninstalling ordinarily clears Reviso's local app data only; it does not delete your Firebase account, Firestore/backend records, Analytics data, or Drive backups.</p>
 
 <p><strong>Firestore account records.</strong> There is no Firestore time-to-live (TTL) policy for Reviso's account records. Settings and onboarding data, credits, whitelist state, AI reports and report state, reward intents and reward state, and AdMob server-side verification or fraud-prevention records remain while the account is active. They are deleted as part of completed account deletion.</p>
 
@@ -297,7 +302,7 @@
 
 <p><strong>Drive backups.</strong> Up to five backup versions remain in the hidden Drive app-data folder until replaced, pruned, or deleted. In-app account deletion requires Google Drive access so backups can be removed; if Drive authorization is unavailable or denied, deletion stops and the App asks you to restore access and retry. The Reviso backend cannot perform that cleanup for you.</p>
 
-<p><strong>Analytics.</strong> On account deletion, Reviso removes the analytics user identifier linked to your account and resets local analytics identifiers on your device. Firebase Analytics data already collected before deletion is not deleted by the App and remains subject to Google's retention practices, but Reviso no longer links new analytics activity to your deleted account.</p>
+<p><strong>Analytics.</strong> Analytics collection is disabled for teen users. Where Analytics was enabled for an adult user, account deletion removes the analytics user identifier linked to the account and resets local analytics identifiers on the device. Firebase Analytics data already collected before deletion is not deleted by the App and remains subject to Google's retention practices, but Reviso no longer links new analytics activity to the deleted account.</p>
 
 <p><strong>Deletion-integrity record.</strong> Reviso retains a minimal UID-keyed account-deletion suppression/status record, including status and request, update, and completion timestamps, indefinitely. This record prevents deleted data or delayed reward callbacks from recreating an account and supports resumable, verifiable deletion. It does not contain your flashcards, AI content, settings, credit balance, or email address.</p>
 
@@ -311,15 +316,17 @@
 <ul>
   <li>Edit flashcards and available profile or study settings directly in the App.</li>
   <li>Use the in-app deletion flow or the external email alternative described above.</li>
-  <li>Use UMP choices where presented and Android advertising controls for ad personalization.</li>
+  <li>If you are an adult, use UMP choices where presented and Android advertising controls for ad personalization. Teen advertising is configured as non-personalized.</li>
   <li>Decline or revoke Drive authorization through your Google Account. Revoking access does not itself delete an existing hidden backup.</li>
   <li>Avoid AI features or AI reports if you do not want the relevant content processed as described.</li>
 </ul>
 
 <p>To exercise a right that is not available in the App, email <a href="mailto:studywithreviso@gmail.com">studywithreviso@gmail.com</a>. Reviso may ask for information reasonably needed to verify your identity and account and will respond within the period required by applicable law.</p>
 
-<h2>10. Adults Only</h2>
-<p>Reviso is an 18+ service and is not intended for children or anyone under 18. Do not create an account or use the App if you are under 18. If you believe a person under 18 has provided personal information to Reviso, email <a href="mailto:studywithreviso@gmail.com">studywithreviso@gmail.com</a> so the account and data can be investigated and deleted as appropriate.</p>
+<h2>10. Age Eligibility and Teen Users</h2>
+<p>Reviso is available only to users aged 13 and older. Users aged 13 through 17 should use the App only with the permission and supervision of a parent or legal guardian where required. The App blocks users identified as under 13 and attempts to remove a newly created under-13 account and its local data.</p>
+
+<p>If you believe a child under 13 has provided personal information to Reviso, email <a href="mailto:studywithreviso@gmail.com">studywithreviso@gmail.com</a> so the account and data can be investigated and deleted as appropriate.</p>
 
 <h2>11. Changes to This Policy</h2>
 <p>Reviso may update this Privacy Policy to reflect changes to the App, providers, law, or data practices. The date at the top will be updated. Material changes may also be communicated in the App or by another reasonable method before they take effect where required. Review this page periodically for the current policy.</p>

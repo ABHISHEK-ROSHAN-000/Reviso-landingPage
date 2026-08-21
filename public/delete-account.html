@@ -90,7 +90,7 @@
 <div class="container">
 
 <h1>Account Deletion</h1>
-<span class="last-updated">Last updated: August 3, 2026</span>
+<span class="last-updated">Last updated: August 21, 2026</span>
 <p class="subtitle">
   Publisher: Reviso<br>
   Contact: <a href="mailto:studywithreviso@gmail.com">studywithreviso@gmail.com</a><br>
@@ -119,8 +119,10 @@
   <li><strong>AI reports:</strong> reported AI outputs, report reasons, feature, status, and timestamps in <code>ai_reports</code>, plus per-user report state in <code>ai_report_users</code></li>
   <li><strong>Ad rewards and fraud-prevention data:</strong> <code>ad_reward_intents</code>, per-user state in <code>ad_reward_users</code>, and UID-linked <code>admob_ssv_transactions</code>, including transaction, reward, ad-unit, and callback-processing data</li>
   <li><strong>Local study database:</strong> decks, chapters, cards, daily statistics, review logs, scheduling data, and sync-deletion records</li>
-  <li><strong>Other ordinary local app data:</strong> settings, onboarding state, cached credit and pending reward data, backup timestamps, profile images, migration copies, temporary files, and scheduled notifications</li>
+  <li><strong>Other ordinary local app data:</strong> settings, setup and activation state, the teen or adult audience classification, cached credit and pending reward data, backup timestamps, profile images, migration copies, temporary files, and scheduled notifications</li>
 </ul>
+
+<p>Reviso does not store your exact date of birth, so there is no date-of-birth record to delete. The temporary value used during profile setup is discarded after the App determines the local teen or adult audience classification.</p>
 
 <p>There is no Firestore TTL for the listed records while an account is active. The account-deletion process explicitly deletes them.</p>
 
@@ -139,12 +141,15 @@
 <p>Google may change the names or locations of these controls. Removing Drive authorization alone does not necessarily delete an existing backup.</p>
 
 <h2>Analytics Data</h2>
-<p>When your account is deleted, Reviso removes the analytics user identifier linked to your account and resets local analytics identifiers on your device. Firebase Analytics data already collected before deletion is not deleted by the App and remains subject to Google's retention practices, but Reviso no longer links new analytics activity to your deleted account.</p>
+<p>Firebase Analytics collection is disabled for users classified as teens. Where Analytics was enabled for an adult user, account deletion removes the analytics user identifier linked to the account and resets local analytics identifiers on the device. Firebase Analytics data already collected before deletion is not deleted by the App and remains subject to Google's retention practices, but Reviso no longer links new analytics activity to the deleted account.</p>
 
 <h2>Record Retained Indefinitely</h2>
 <p>Reviso retains one minimal Firestore <code>account_deletions</code> suppression/status record keyed by your Firebase UID. It contains deletion status and request, update, and completion timestamps. It is retained indefinitely to prevent delayed reward callbacks or other processes from recreating deleted data and to preserve resumable deletion integrity.</p>
 
 <p>This retained marker does not contain your email address, settings, credit balance, flashcards, answers, images, AI outputs, or ad-reward transaction history.</p>
+
+<h2>Accounts Identified as Under 13</h2>
+<p>Reviso is available only to users aged 13 and older. If a newly created account is identified as belonging to a user under 13 during profile setup, the App blocks access and attempts to delete the Firebase Authentication account and its local App data. If you cannot complete this process or need help deleting an existing account, use the email method below.</p>
 
 <h2>Delete by Email</h2>
 <p>If you cannot use the App, email is an external alternative:</p>
