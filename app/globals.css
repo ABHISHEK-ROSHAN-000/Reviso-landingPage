@@ -4,30 +4,43 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.08 0.002 285);
-  --foreground: oklch(0.96 0 0);
-  --card: oklch(0.12 0.003 285);
-  --card-foreground: oklch(0.96 0 0);
-  --popover: oklch(0.12 0.003 285);
-  --popover-foreground: oklch(0.96 0 0);
-  --primary: oklch(0.75 0.12 285);
-  --primary-foreground: oklch(0.08 0.002 285);
-  --secondary: oklch(0.16 0.003 285);
-  --secondary-foreground: oklch(0.96 0 0);
-  --muted: oklch(0.16 0.005 285);
-  --muted-foreground: oklch(0.6 0 0);
-  --accent: oklch(0.75 0.12 285);
-  --accent-foreground: oklch(0.08 0.002 285);
-  --border: oklch(0.28 0.01 285);
-  --input: oklch(0.22 0.005 285);
-  --ring: oklch(0.7 0.15 280);
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #f6f6f6;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f6f6;
+  --secondary-foreground: #000000;
+  --muted: #fafafa;
+  --muted-foreground: rgba(0, 0, 0, 0.6);
+  --accent: #ddf8de;
+  --accent-foreground: #00960e;
+  --border: rgba(0, 0, 0, 0.08);
+  --input: rgba(0, 0, 0, 0.08);
+  --ring: rgba(0, 0, 0, 0.2);
   --radius: 0.75rem;
+  /* Flowdesk exact tokens */
+  --fd-bg: #ffffff;
+  --fd-alt: #fafafa;
+  --fd-card: #f6f6f6;
+  --fd-ink: #000000;
+  --fd-muted: rgba(0, 0, 0, 0.6);
+  --fd-faint: #a2a2a2;
+  --fd-dark: #18171c;
+  --fd-cta: #000000;
+  --fd-mint: #ddf8de;
+  --fd-green: #00960e;
+  --fd-check: #eaeaea;
+  --fd-price: rgb(10, 10, 10);
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
-  --font-serif: 'Instrument Serif', 'Georgia', serif;
+  --font-sans: 'Geist', 'Arial', sans-serif;
+  --font-display: 'Inter Display', 'Inter', 'Arial', sans-serif;
+  --font-mono: 'Geist Mono', 'Arial', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -55,7 +68,71 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Geist', 'Inter', Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: 'Inter Display', 'Inter', 'Geist', Arial, sans-serif;
+  }
+}
+
+@keyframes fd-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@layer utilities {
+  .fd-h1 {
+    font-family: 'Inter Display', 'Inter', Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1em;
+  }
+  .fd-h2 {
+    font-family: 'Inter Display', 'Inter', Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    line-height: 1.1em;
+  }
+  .fd-h3 {
+    font-family: 'Inter Display', 'Inter', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.2em;
+  }
+  .fd-body-lg {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.6em;
+  }
+  .fd-body {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.3em;
+  }
+  .fd-btn-black {
+    background-color: #000;
+    color: #fff;
+    box-shadow: inset 0px 2px 8px 0px #636363, 0px 2px 8px 0px #636363;
+  }
+  .fd-btn-light {
+    background-color: #fff;
+    color: #000;
+    box-shadow: inset 0px 6px 5px 0px rgba(255,255,255,0.15), 0px 5px 5px 0px rgba(162,162,162,0.45);
+  }
+  .fd-card-shadow {
+    box-shadow: 0px 0.6px 1.56px -1.5px rgba(0,0,0,0.17), 0px 2.28px 5.95px -3px rgba(0,0,0,0.14), 0px 10px 26px -4.5px rgba(0,0,0,0.02);
+  }
+  .fd-marquee-track {
+    animation: fd-marquee 32s linear infinite;
+  }
+  .fd-edge-fade-x {
+    mask-image: linear-gradient(90deg, #fff 0%, transparent 9.9%, transparent 90.5%, #fff 100%);
+    -webkit-mask-image: linear-gradient(90deg, #fff 0%, transparent 9.9%, transparent 90.5%, #fff 100%);
   }
 }

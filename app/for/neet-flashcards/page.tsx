@@ -35,24 +35,24 @@ export default function NeetFlashcardsPage() {
       <PageSection>
         <SectionLabel>NEET Flashcards</SectionLabel>
         <SectionHeading>
-          NEET prep is a <span className="text-cyan-400">memory marathon</span>. Reviso paces it for you.
+          NEET prep is a <span className="text-black">memory marathon</span>. Reviso paces it for you.
         </SectionHeading>
-        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">
           The NEET UG syllabus is enormous — 97 chapters across Biology, Physics, and Chemistry.
           Biology alone is fact-dense enough to overwhelm traditional revision methods.
           Reviso turns your NCERT textbook photos, coaching notes, and handwritten summaries
           into AI-generated flashcards that surface at scientifically optimal intervals.
         </p>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border/50 bg-border/50 md:grid-cols-2">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {features.map((f) => (
-            <div key={f.title} className="flex flex-col gap-4 bg-background p-8 lg:p-10">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-foreground/5">
-                <f.icon className="h-5 w-5 text-foreground/60" strokeWidth={1.25} />
+            <div key={f.title} className="flex flex-col gap-4 bg-white p-8 lg:p-10">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
+                <f.icon className="h-5 w-5 text-black/60" strokeWidth={1.25} />
               </div>
               <div>
                 <h3 className="text-lg font-semibold tracking-[-0.02em]">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">{f.desc}</p>
               </div>
             </div>
           ))}
@@ -66,17 +66,17 @@ export default function NeetFlashcardsPage() {
         </h2>
         <div className="mt-10 grid gap-4">
           {subjects.map((s) => (
-            <div key={s.name} className="rounded-xl border border-border/50 p-6">
+            <div key={s.name} className="rounded-[12px] bg-[#f5f5f5] p-6">
               <div className="flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-foreground/5 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/60">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[13px] font-semibold tracking-[-0.01em] text-black/60">
                   {s.name[0]}
                 </span>
                 <div>
                   <h3 className="font-semibold">{s.name}</h3>
-                  <p className="text-xs text-muted-foreground">{s.weight}</p>
+                  <p className="text-xs text-[rgba(0,0,0,0.55)]">{s.weight}</p>
                 </div>
               </div>
-              <p className="mt-3 text-sm text-muted-foreground">{s.focus}</p>
+              <p className="mt-3 text-sm text-[rgba(0,0,0,0.55)]">{s.focus}</p>
             </div>
           ))}
         </div>
@@ -87,17 +87,17 @@ export default function NeetFlashcardsPage() {
         <h2 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
           Biology flashcards deserve their own workflow.
         </h2>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">
           NEET Biology is 90 questions of pure recall — classifications, diagrams, physiological processes.
           Reviso lets you photograph NCERT diagrams and handwritten notes, then generates Q&A pairs
           that test both recognition and recall. The FSRS algorithm schedules reviews across months,
           so you see each card again right before you would naturally forget it.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <span className="rounded-full border border-border/50 px-4 py-1.5 text-xs text-muted-foreground">NCERT Class 11 Biology</span>
-          <span className="rounded-full border border-border/50 px-4 py-1.5 text-xs text-muted-foreground">NCERT Class 12 Biology</span>
-          <span className="rounded-full border border-border/50 px-4 py-1.5 text-xs text-muted-foreground">Diagram-based flashcards</span>
-          <span className="rounded-full border border-border/50 px-4 py-1.5 text-xs text-muted-foreground">PYQ recall cards</span>
+          <span className="rounded-full border border-black/[0.06] px-4 py-1.5 text-xs text-[rgba(0,0,0,0.55)]">NCERT Class 11 Biology</span>
+          <span className="rounded-full border border-black/[0.06] px-4 py-1.5 text-xs text-[rgba(0,0,0,0.55)]">NCERT Class 12 Biology</span>
+          <span className="rounded-full border border-black/[0.06] px-4 py-1.5 text-xs text-[rgba(0,0,0,0.55)]">Diagram-based flashcards</span>
+          <span className="rounded-full border border-black/[0.06] px-4 py-1.5 text-xs text-[rgba(0,0,0,0.55)]">PYQ recall cards</span>
         </div>
       </PageSection>
 
@@ -114,9 +114,9 @@ export default function NeetFlashcardsPage() {
             { q: 'How is Reviso different from czed or FlashGenius?', a: 'Reviso uniquely combines AI-generated cards from photos, AI-graded answer scoring during review, and the FSRS algorithm (same as Anki). No other India-focused flashcard app has all three.' },
             { q: 'Is Reviso really free for NEET aspirants?', a: 'Yes. 50 free AI credits refresh every 24 hours. You can also review cards manually without credits. The free plan includes ads — no paid tier exists.' },
           ].map((item, i) => (
-            <div key={i} className="rounded-xl border border-border/50 p-6">
+            <div key={i} className="rounded-[12px] bg-[#f5f5f5] p-6">
               <h3 className="text-base font-medium">{item.q}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">{item.a}</p>
             </div>
           ))}
         </div>
@@ -127,14 +127,14 @@ export default function NeetFlashcardsPage() {
           <h2 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
             Start generating NEET flashcards — free.
           </h2>
-          <p className="mt-4 max-w-lg text-sm text-muted-foreground">
+          <p className="mt-4 max-w-lg text-sm text-[rgba(0,0,0,0.55)]">
             Download Reviso on Android. Photograph your NCERT notes. AI generates your flashcards in seconds.
           </p>
           <a
             href="https://play.google.com/store/apps/details?id=com.reviso.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 rounded-full border border-white/15 bg-white px-8 py-3 text-sm font-medium text-black transition hover:bg-white/90"
+            className="mt-8 fd-btn-black rounded-[60px] px-8 py-3 text-[16px] font-semibold text-white transition hover:-translate-y-0.5"
           >
             Download from Play Store
           </a>

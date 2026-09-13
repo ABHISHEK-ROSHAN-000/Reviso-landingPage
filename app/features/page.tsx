@@ -27,22 +27,22 @@ export default function FeaturesHubPage() {
     <PageSection>
       <SectionLabel>Features</SectionLabel>
       <SectionHeading>
-        Everything you need to <span className="underline decoration-foreground/30 underline-offset-[6px]">remember more</span>, study less.
+        Everything you need to <span>remember more</span>, study less.
       </SectionHeading>
       <SectionSubtext>
         Reviso combines AI generation, AI grading, and the science of spaced repetition into one app.
         No other flashcard tool for Indian exams brings all three together.
       </SectionSubtext>
 
-      <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-border/50 bg-border/50 md:grid-cols-2">
+      <div className="mt-16 grid gap-5 md:grid-cols-2">
         {features.map((f) => (
-          <Link key={f.href} href={f.href} className="flex flex-col gap-4 bg-background p-8 transition-colors hover:bg-foreground/[0.02] lg:p-10">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-foreground/5">
-              <f.icon className="h-5 w-5 text-foreground/60" strokeWidth={1.25} />
+          <Link key={f.href} href={f.href} className="flex flex-col gap-4 bg-white p-8 transition-colors hover:bg-black/[0.02] lg:p-10">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
+              <f.icon className="h-5 w-5 text-black/60" strokeWidth={1.25} />
             </div>
             <div>
               <h3 className="text-lg font-semibold tracking-[-0.02em]">{f.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">{f.desc}</p>
             </div>
           </Link>
         ))}

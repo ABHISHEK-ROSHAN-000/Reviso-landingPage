@@ -92,18 +92,19 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <PageSection>
-        <SectionLabel>FAQ</SectionLabel>
-        <SectionHeading>
-          Questions? <span className="underline decoration-foreground/30 underline-offset-[6px]">Answers</span>.
-        </SectionHeading>
+        <div className="mx-auto flex max-w-[680px] flex-col items-center gap-5 text-center">
+          <SectionLabel>FAQ</SectionLabel>
+          <SectionHeading className="text-center">
+            Questions? Answers.
+          </SectionHeading>
+        </div>
 
-        <div className="mt-12 divide-y divide-border/50">
+        <div className="mx-auto mt-12 flex max-w-[640px] flex-col gap-3">
           {faqItems.map((item, i) => (
-            <div key={i} className="flex gap-4 py-6">
-              <span className="shrink-0 pt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/40">[Q{i + 1}]</span>
+            <div key={i} className="rounded-[12px] bg-[#f5f5f5] px-5 py-4">
               <div className="flex-1">
-                <h3 className="text-base font-medium tracking-[-0.01em]">{item.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+                <h3 className="text-[16px] font-medium tracking-[-0.01em] text-black">{item.q}</h3>
+                <p className="mt-2 text-[15px] font-normal leading-[1.6em] text-[rgba(0,0,0,0.6)]">{item.a}</p>
               </div>
             </div>
           ))}

@@ -1,4 +1,5 @@
 import { Stethoscope, Languages, GraduationCap, Briefcase } from "lucide-react"
+import { FlowdeskSection, SectionHeader } from "./flowdesk-ui"
 
 const cases = [
   {
@@ -25,35 +26,26 @@ const cases = [
 
 export function UseCases() {
   return (
-    <section id="use-cases" className="relative border-t border-border/50 px-6 py-32 lg:px-10 lg:py-40">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-16 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-foreground/50">[ Use cases ]</p>
-            <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
-              Built for{" "}
-              <span className="underline decoration-foreground/30 underline-offset-[6px]">every kind</span> of learner.
-            </h2>
-          </div>
-          <p className="max-w-sm text-pretty text-sm leading-relaxed text-muted-foreground">
-            Whether you are studying for finals, learning a language, or earning a certification — Reviso adapts to how you learn.
-          </p>
-        </div>
+    <FlowdeskSection id="use-cases">
+      <SectionHeader
+        eyebrow="Features"
+        title="Built for every kind of learner."
+        sub="Whether you are studying for finals, learning a language, or earning a certification — Reviso adapts to how you learn."
+      />
 
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-border/50 bg-border/50 md:grid-cols-2">
-          {cases.map((c) => (
-            <div key={c.title} className="flex flex-col gap-5 bg-background p-8 lg:p-10">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-foreground/5">
-                <c.icon className="h-5 w-5 text-foreground/60" strokeWidth={1.25} />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold tracking-[-0.02em]">{c.title}</h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
-              </div>
+      <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {cases.map((c) => (
+          <div key={c.title} className="fd-card-shadow flex flex-col gap-5 rounded-[12px] bg-[#f6f6f6] p-[30px_20px]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
+              <c.icon className="h-5 w-5 text-black/60" strokeWidth={1.5} />
             </div>
-          ))}
-        </div>
+            <div>
+              <h3 className="fd-h3 text-[20px] lg:text-[24px]">{c.title}</h3>
+              <p className="mt-2 max-w-md text-[16px] font-medium leading-[1.5em] tracking-[-0.02em] text-[rgba(0,0,0,0.6)]">{c.desc}</p>
+            </div>
+          </div>
+        ))}
       </div>
-    </section>
+    </FlowdeskSection>
   )
 }

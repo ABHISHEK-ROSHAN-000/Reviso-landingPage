@@ -31,22 +31,22 @@ export default function ForHubPage() {
       <PageSection>
         <SectionLabel>Exam & Audience Hub</SectionLabel>
         <SectionHeading>
-          Flashcards for every <span className="underline decoration-foreground/30 underline-offset-[6px]">Indian exam</span>.
+          Flashcards for every <span>Indian exam</span>.
         </SectionHeading>
         <SectionSubtext>
           Pick your exam below. Each page is built around how that specific subject tests your memory —
           whether it is NEET Biology diagram recall, JEE formula retention, or UPSC current affairs review.
         </SectionSubtext>
 
-        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-border/50 bg-border/50 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {exams.map((e) => (
-            <Link key={e.href} href={e.href} className="flex flex-col gap-4 bg-background p-8 transition-colors hover:bg-foreground/[0.02] lg:p-10">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-foreground/5">
-                <e.icon className="h-5 w-5 text-foreground/60" strokeWidth={1.25} />
+            <Link key={e.href} href={e.href} className="flex flex-col gap-4 bg-white p-8 transition-colors hover:bg-black/[0.02] lg:p-10">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
+                <e.icon className="h-5 w-5 text-black/60" strokeWidth={1.25} />
               </div>
               <div>
                 <h3 className="text-lg font-semibold tracking-[-0.02em]">{e.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{e.desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">{e.desc}</p>
               </div>
             </Link>
           ))}

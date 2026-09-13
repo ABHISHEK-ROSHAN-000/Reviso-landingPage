@@ -38,18 +38,18 @@ export default function BlogIndexPage() {
     <PageSection>
       <SectionLabel>Blog</SectionLabel>
       <SectionHeading>
-        Study smarter with <span className="underline decoration-foreground/30 underline-offset-[6px]">flashcard science</span>.
+        Study smarter with flashcard science.
       </SectionHeading>
       <SectionSubtext>
         Guides, strategies, and explainers for NEET, JEE, UPSC, CBSE — and the memory science behind all of them.
       </SectionSubtext>
 
-      <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-border/50 bg-border/50 md:grid-cols-2">
+      <div className="mt-14 grid gap-5 md:grid-cols-2">
         {posts.map((p) => (
-          <Link key={p.href} href={p.href} className="flex flex-col gap-3 bg-background p-8 transition-colors hover:bg-foreground/[0.02] lg:p-10">
-            <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/40">{p.tag}</span>
-            <h2 className="text-lg font-semibold tracking-[-0.02em]">{p.title}</h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
+          <Link key={p.href} href={p.href} className="fd-card-shadow flex flex-col gap-3 rounded-[12px] bg-[#f5f5f5] p-6 transition-transform hover:-translate-y-0.5">
+            <span className="inline-flex w-fit items-center rounded-[5px] bg-white px-2 py-1 text-[11px] font-medium text-black/60">{p.tag}</span>
+            <h2 className="fd-h3 text-[20px] text-black lg:text-[22px]">{p.title}</h2>
+            <p className="text-[15px] font-normal leading-[1.5em] text-[rgba(0,0,0,0.55)]">{p.desc}</p>
           </Link>
         ))}
       </div>

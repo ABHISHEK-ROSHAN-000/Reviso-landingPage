@@ -19,9 +19,9 @@ export default function PhotoToFlashcardsPage() {
       <PageSection>
         <SectionLabel>Photo to Flashcards</SectionLabel>
         <SectionHeading>
-          Point your camera at any page. AI does the <span className="text-cyan-400">rest</span>.
+          Point your camera at any page. AI does the <span className="text-black">rest</span>.
         </SectionHeading>
-        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-6 max-w-2xl text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">
           Indian students study from physical textbooks, handwritten notes, coaching handouts,
           and printed practice sets more often than digital documents. Reviso lets you photograph
           any of these — an NCERT Biology page, a formula sheet, a diagram, or your own notes —
@@ -31,16 +31,16 @@ export default function PhotoToFlashcardsPage() {
 
       <PageSection>
         <SectionLabel>What You Can Scan</SectionLabel>
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-border/50 bg-border/50 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {[
             { title: 'NCERT Textbooks', desc: 'Class 11 and 12 Biology, Chemistry, Physics, and Maths. Photograph any page and get concept-specific Q&A cards.' },
             { title: 'Handwritten Notes', desc: 'Your own revision notes, classroom notes, or summarized pages. AI recognizes handwriting and extracts key concepts.' },
             { title: 'Formula Sheets', desc: 'Physics formulas, chemistry reactions, mathematical derivations — each formula becomes a recall card automatically.' },
             { title: 'Diagrams & Charts', desc: 'NEET Biology diagrams, periodic tables, flowcharts. AI reads labels and generates cards that test identification and function.' },
           ].map((f) => (
-            <div key={f.title} className="flex flex-col gap-4 bg-background p-8 lg:p-10">
+            <div key={f.title} className="flex flex-col gap-4 bg-white p-8 lg:p-10">
               <h3 className="text-lg font-semibold tracking-[-0.02em]">{f.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
+              <p className="text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">{f.desc}</p>
             </div>
           ))}
         </div>
@@ -48,9 +48,9 @@ export default function PhotoToFlashcardsPage() {
 
       <PageSection>
         <SectionLabel>Why This Matters</SectionLabel>
-        <div className="rounded-xl border border-border/50 p-8">
+        <div className="rounded-[12px] bg-[#f5f5f5] p-8">
           <h3 className="text-xl font-semibold tracking-[-0.02em]">The fastest way from study material to active recall.</h3>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">
             The biggest friction point in flashcard study is card creation. Typing out every card
             takes longer than reviewing it. Reviso eliminates that friction entirely —
             photograph, generate, review. For students studying from physical books,
@@ -67,9 +67,9 @@ export default function PhotoToFlashcardsPage() {
             { q: 'Does it work with NCERT textbook photos?', a: 'Yes. NCERT textbooks are the primary use case. Photograph any NCERT page and get chapter-specific flashcards generated automatically.' },
             { q: 'What languages does OCR support?', a: 'English and Hindi are supported. Confirm full language support with the Reviso team before relying on other languages.' },
           ].map((item, i) => (
-            <div key={i} className="rounded-xl border border-border/50 p-6">
+            <div key={i} className="rounded-[12px] bg-[#f5f5f5] p-6">
               <h3 className="text-base font-medium">{item.q}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[rgba(0,0,0,0.55)]">{item.a}</p>
             </div>
           ))}
         </div>

@@ -15,19 +15,21 @@ const navLinks = [
   { label: "Blog", href: "/blog" },
 ]
 
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.reviso.app"
+
 export function Header() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-3 sm:px-8 lg:px-10">
-        <Link href="/" className="flex items-center gap-3 shrink-0">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-4 lg:px-9">
+        <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
             src="/Logo.png"
             alt="Reviso AI flashcard study app logo"
             width={80}
             height={32}
-            className="block h-8 w-auto sm:h-10 select-none"
+            className="block h-8 w-auto select-none sm:h-9"
             priority
           />
           <Image
@@ -40,12 +42,12 @@ export function Header() {
           />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6 text-sm text-foreground/70">
+        <nav className="hidden items-center gap-7 lg:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="transition-colors hover:text-foreground"
+              className="text-[14px] font-medium tracking-[-0.03em] text-[rgba(0,0,0,0.6)] transition-colors hover:text-black"
             >
               {l.label}
             </Link>
@@ -54,17 +56,17 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <a
-            href="https://play.google.com/store/apps/details?id=com.reviso.app"
+            href={PLAY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-block rounded-full border border-white/15 bg-white px-4 py-2 text-sm font-medium text-black transition hover:bg-white/90 shrink-0"
+            className="fd-btn-black hidden shrink-0 rounded-[60px] px-[18px] py-[10px] text-[14px] font-medium text-white transition-transform hover:-translate-y-0.5 sm:inline-block"
           >
-            Download
+            Download the app
           </a>
 
           <button
             onClick={() => setOpen(!open)}
-            className="flex md:hidden items-center justify-center h-9 w-9 rounded-lg border border-border/50 bg-foreground/5 text-foreground/70 hover:text-foreground transition-colors"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f6f6f6] text-black transition-colors hover:bg-black hover:text-white lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
           >
             {open ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
@@ -73,26 +75,26 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-md">
-          <nav className="flex flex-col px-5 py-4 sm:px-8 gap-1">
+        <div className="border-t border-black/5 bg-white/95 backdrop-blur-md lg:hidden">
+          <nav className="flex flex-col gap-1 px-5 py-4 sm:px-8">
             {navLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-4 py-3 text-sm text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-foreground"
+                className="rounded-[12px] bg-[#f6f6f6] px-4 py-3 text-[14px] font-medium text-black/70 transition-colors hover:bg-black hover:text-white"
               >
                 {l.label}
               </Link>
             ))}
             <a
-              href="https://play.google.com/store/apps/details?id=com.reviso.app"
+              href={PLAY_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-full border border-white/15 bg-white px-4 py-3 text-sm font-medium text-black text-center transition hover:bg-white/90"
+              className="fd-btn-black mt-2 rounded-[60px] px-4 py-3 text-center text-[14px] font-medium text-white"
             >
-              Download
+              Download the app
             </a>
           </nav>
         </div>

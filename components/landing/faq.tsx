@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown } from "lucide-react"
+import { FlowdeskSection, SectionHeader } from "./flowdesk-ui"
 
 const items = [
   {
@@ -47,48 +47,41 @@ const items = [
 ]
 
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="relative border-t border-border/50 px-6 py-32 lg:px-10 lg:py-40">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-16 flex flex-col items-start">
-          <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-foreground/50">[ FAQ ]</p>
-          <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
-            Questions?{" "}
-            <span className="underline decoration-foreground/30 underline-offset-[6px]">Answers</span>.
-          </h2>
-        </div>
+    <FlowdeskSection id="faq">
+      <SectionHeader
+        eyebrow="FAQ"
+        title="Questions? Answers."
+        sub="Can't find your answer? Reach out to us."
+      />
 
-        <div className="divide-y divide-border/50">
-          {items.map((item, i) => (
-            <div key={i} className="flex gap-4 py-6">
-              <span className="shrink-0 pt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-foreground/40">[Q{i + 1}]</span>
-              <div className="flex-1">
-                <button
-                  onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                  className="flex w-full items-center justify-between gap-4 text-left transition-colors hover:text-foreground/80"
-                >
-                  <h3 className="text-base font-medium tracking-[-0.01em]">{item.q}</h3>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-foreground/40 transition-transform duration-200 ${
-                      openIndex === i ? "rotate-180" : ""
-                    }`}
-                    strokeWidth={1.5}
-                  />
-                </button>
-                <div
-                  className={`overflow-hidden transition-all duration-200 ${
-                    openIndex === i ? "max-h-96 pt-3" : "max-h-0"
-                  }`}
-                >
-                  <p className="text-sm leading-relaxed text-muted-foreground">{item.a}</p>
-                </div>
+      <div className="mx-auto mt-12 flex max-w-[640px] flex-col gap-3">
+        {items.map((item, i) => {
+          const open = openIndex === i
+          return (
+            <div key={i} className="rounded-[12px] bg-[#f5f5f5]">
+              <button
+                onClick={() => setOpenIndex(open ? null : i)}
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+              >
+                <h3 className="text-[16px] font-medium tracking-[-0.01em] text-black">{item.q}</h3>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black text-white">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className={`transition-transform duration-200 ${open ? "rotate-45" : ""}`}>
+                    <path d="M6 1.5V10.5M1.5 6H10.5" stroke="white" strokeWidth="1.6" strokeLinecap="round" />
+                  </svg>
+                </span>
+              </button>
+              <div className={`overflow-hidden transition-all duration-200 ${open ? "max-h-96" : "max-h-0"}`}>
+                <p className="px-5 pb-5 text-[15px] font-normal leading-[1.6em] text-[rgba(0,0,0,0.6)]">
+                  {item.a}
+                </p>
               </div>
             </div>
-          ))}
-        </div>
+          )
+        })}
       </div>
-    </section>
+    </FlowdeskSection>
   )
 }

@@ -1,57 +1,50 @@
-import { Check } from "lucide-react"
+import { CheckItem, FlowdeskSection, SectionHeader, Toggle } from "./flowdesk-ui"
 
-const tiers = [
-  { num: "01", name: "Free", price: "$0", cadence: "forever", desc: "Start learning with AI flashcards for free. Everything you need to begin studying smarter.", features: ["50 credits / day", "Refreshes every 24hrs", "Spaced repetition system", "Contains ads"], cta: "Start free on Android" },
-]
+const tier = { name: "Free", desc: "Start learning with AI flashcards for free. Everything you need to begin studying smarter.", price: "$0", cadence: "/ month", note: "No credit card required", features: ["50 credits / day", "Refreshes every 24hrs", "Spaced repetition system", "Contains ads"], cta: "Get started free" }
+
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.reviso.app"
 
 export function Pricing() {
   return (
-    <section id="pricing" className="relative border-t border-border/50 px-6 py-32 lg:px-10 lg:py-40">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-20 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-foreground/50">[ 04 / Pricing ]</p>
-            <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
-              Honest, <span className="underline decoration-foreground/30 underline-offset-[6px]">simple</span> pricing.
-            </h2>
+    <FlowdeskSection id="pricing">
+      <SectionHeader
+        eyebrow="Pricing"
+        title="Honest, simple pricing."
+        sub="Get started for free — no credit card required."
+      />
+
+      <div className="mx-auto mt-14 grid max-w-[400px] gap-5">
+        <div className="rounded-[16px] bg-[#f5f5f5] p-7">
+          <div className="flex items-start justify-between">
+            <h3 className="text-[22px] font-semibold tracking-[-0.03em] text-black">{tier.name}</h3>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Get started for free — no credit card required.
-          </p>
-        </div>
-
-        <div className="mx-auto grid max-w-md gap-px bg-border/50 md:grid-cols-1">
-          {tiers.map((t) => (
-            <div key={t.num} className="flex flex-col gap-10 p-8 lg:p-10 bg-card">
-              <div className="flex items-start justify-between">
-                <h3 className="font-mono text-[11px] uppercase tracking-[0.25em] text-foreground/40">{t.num} / {t.name}</h3>
-              </div>
-
-              <div>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-5xl font-semibold tracking-[-0.04em] lg:text-6xl">{t.price}</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/50">{t.cadence}</span>
-                </div>
-                <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{t.desc}</p>
-              </div>
-
-              <ul className="flex flex-col gap-3 border-t border-border/50 pt-8">
-                {t.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 text-sm text-foreground/80">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground/40" strokeWidth={1.5} />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <a href="https://play.google.com/store/apps/details?id=com.reviso.app" target="_blank" rel="noopener noreferrer" className="group mt-auto flex items-center gap-3 border-b border-foreground/30 pb-1.5 font-mono text-[11px] uppercase tracking-[0.25em] text-foreground transition-colors hover:border-foreground">
-                <span>{t.cta}</span>
-                <span className="transition-transform group-hover:translate-x-1">→</span>
-              </a>
-            </div>
-          ))}
+          <p className="mt-6 text-[15px] font-medium text-black">{tier.desc}</p>
+          <div className="mt-6 flex items-baseline gap-2">
+            <span className="text-[40px] font-medium tracking-[-0.04em] text-black">{tier.price}</span>
+            <span className="text-[14px] font-medium text-black/60">{tier.cadence}</span>
+          </div>
+          <p className="mt-4 text-[15px] font-medium text-black">{tier.note}</p>
+          <div className="mt-2 flex items-center gap-2 text-[14px] text-black/60">
+            <Toggle />
+            <span>Refreshes daily</span>
+          </div>
+          <a
+            href={PLAY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="fd-btn-black mt-6 flex w-full items-center justify-center rounded-[60px] py-3 text-[16px] font-semibold text-white"
+          >
+            {tier.cta}
+          </a>
+          <ul className="mt-7 flex flex-col gap-3.5">
+            {tier.features.map((f) => (
+              <li key={f}>
+                <CheckItem>{f}</CheckItem>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
+    </FlowdeskSection>
   )
 }

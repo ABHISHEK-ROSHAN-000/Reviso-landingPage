@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import { Geist, Geist_Mono, Inter } from 'next/font/google'
 import './globals.css'
 import { Header } from '@/components/landing/header'
 import { Footer } from '@/components/landing/footer'
 
 const geist = Geist({ subsets: ["latin"] })
 const geistMono = Geist_Mono({ subsets: ["latin"] })
-const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"] })
+const interDisplay = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter-display" })
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://studywithreviso.in'
 
@@ -73,15 +73,15 @@ export const metadata: Metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#050505',
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className="bg-background">
-      <body className={`${geist.className} antialiased bg-background text-foreground`}>
+    <html lang="en-IN" className={`bg-white ${interDisplay.variable}`}>
+      <body className={`${geist.className} antialiased bg-white text-black`}>
         <Header />
         {children}
         <Footer />

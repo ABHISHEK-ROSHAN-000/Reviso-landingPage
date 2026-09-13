@@ -8,8 +8,8 @@ export function PageSection({
   id?: string
 }) {
   return (
-    <section id={id} className={`relative border-t border-border/50 px-6 py-20 lg:px-10 lg:py-28 ${className}`}>
-      <div className="mx-auto max-w-7xl">
+    <section id={id} className={`bg-white px-5 py-[80px] sm:px-8 lg:px-9 lg:py-[100px] ${className}`}>
+      <div className="mx-auto w-full max-w-[1200px]">
         {children}
       </div>
     </section>
@@ -18,15 +18,15 @@ export function PageSection({
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-foreground/50">
+    <span className="mb-6 inline-flex items-center rounded-[8px] bg-[#f5f5f5] px-4 py-1 text-[14px] font-medium tracking-[-0.02em] text-black">
       {children}
-    </p>
+    </span>
   )
 }
 
 export function SectionHeading({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <h1 className={`text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl ${className}`}>
+    <h1 className={`fd-h2 max-w-3xl text-balance text-[36px] text-black sm:text-[48px] lg:text-[56px] ${className}`}>
       {children}
     </h1>
   )
@@ -34,7 +34,7 @@ export function SectionHeading({ children, className = "" }: { children: React.R
 
 export function SectionSubtext({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <p className={`mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground ${className}`}>
+    <p className={`mt-4 max-w-2xl text-[17px] font-normal leading-[1.5em] tracking-[-0.01em] text-[rgba(0,0,0,0.55)] ${className}`}>
       {children}
     </p>
   )
