@@ -160,7 +160,7 @@
 <h3>2.1 Account and profile information</h3>
 <p>When you sign in with Google through Firebase Authentication, we receive your email address, display name, Google profile photo URL, sign-in provider information, and a Firebase user ID (UID). Firebase and Google also process authentication tokens and security metadata needed to sign you in. A profile image you choose inside the App is stored locally on your device.</p>
 
-<p>During profile setup, the App asks for your date of birth to determine whether you are under 13, a teen aged 13 through 17, or an adult aged 18 or older. The exact date of birth is used in memory for this check and is not stored, uploaded, included in backups, or shared with advertising or analytics providers. Only a versioned teen or adult audience classification is stored locally on the device for your UID.</p>
+<p>During profile setup, the App asks for your date of birth to determine whether you are under 13, a teen aged 13 through 17, or an adult aged 18 or older. The exact date of birth and derived audience classification are stored in your UID-linked Cloud Firestore profile so the App does not ask again after login and can continue applying the correct privacy settings. The date of birth is not included in Google Drive study backups or sent as an advertising or Analytics event parameter. A versioned teen or adult audience classification is also cached locally on the device.</p>
 
 <p>You may provide a school or institution name, daily study goal, and preferred study time. The App records profile, setup, and activation completion state and timestamps. Accounts that used earlier App versions may also retain previously supplied onboarding answers until account deletion.</p>
 
@@ -179,6 +179,7 @@
 <p>Reviso uses Cloud Firestore for the following UID-linked records:</p>
 <ul>
   <li><strong>Settings and onboarding:</strong> school name, daily goal, study time, onboarding answers and progress, completion state, and timestamps</li>
+  <li><strong>Age settings:</strong> date of birth and the derived teen or adult audience classification</li>
   <li><strong>Credits and access:</strong> credit balance, reset and reward timestamps, creation time, and any whitelist status</li>
   <li><strong>Reward verification and fraud prevention:</strong> reward-intent IDs, UID, status, expiry and processing times, AdMob transaction ID, ad unit, reward amount, and server-side verification callback timestamps; per-user cooldown state is also stored</li>
   <li><strong>AI reports:</strong> if you report an AI result, the UID, feature, selected report reason, generated output you reported, report status, report ID, and timestamps; per-user report cooldown state is also stored</li>
@@ -205,7 +206,7 @@
 <h2>3. Why We Use Information</h2>
 <ul>
   <li>Authenticate accounts and keep account access secure</li>
-  <li>Confirm age eligibility and apply teen or adult privacy, analytics, and advertising settings without retaining the exact date of birth</li>
+  <li>Confirm age eligibility, remember the result across logins, and apply teen or adult privacy, analytics, and advertising settings</li>
   <li>Provide flashcards, reviews, spaced-repetition scheduling, reminders, settings, and cross-device account preferences</li>
   <li>Process AI scoring and image-to-flashcard requests and return generated results</li>
   <li>Operate credits, rewarded ads, server-side reward verification, abuse prevention, and deletion suppression</li>
@@ -233,7 +234,7 @@
   <tbody>
     <tr>
       <td>Google Firebase</td>
-      <td>Account identity, UID, authentication and security data, settings, onboarding data, credits, access state, AI reports, reward-verification records, and deletion status</td>
+      <td>Account identity, UID, authentication and security data, date of birth, audience classification, settings, onboarding data, credits, access state, AI reports, reward-verification records, and deletion status</td>
       <td>Authentication, Firestore storage, account security, credits, reporting, fraud prevention, and deletion</td>
       <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy information</a></td>
     </tr>
@@ -294,7 +295,7 @@
 <p>These providers may process information in India, the United States, or other countries where they operate. Data-protection rules can differ between countries. Providers apply their own transfer mechanisms and safeguards as described in their policies.</p>
 
 <h2>8. Retention and Deletion</h2>
-<p><strong>Local data.</strong> Study data, preferences, the teen or adult audience classification, profile files, and caches remain on the device until you remove them, sign out using the App's data-clearing flow, complete in-app account deletion, clear app data, or uninstall the App. The exact date of birth is never retained. Uninstalling ordinarily clears Reviso's local app data only; it does not delete your Firebase account, Firestore/backend records, Analytics data, or Drive backups.</p>
+<p><strong>Local data.</strong> Study data, preferences, the teen or adult audience classification, profile files, and caches remain on the device until you remove them, sign out using the App's data-clearing flow, complete in-app account deletion, clear app data, or uninstall the App. Your exact date of birth remains in your Cloud Firestore account profile until account deletion. Uninstalling ordinarily clears Reviso's local app data only; it does not delete your Firebase account, Firestore/backend records, Analytics data, or Drive backups.</p>
 
 <p><strong>Firestore account records.</strong> There is no Firestore time-to-live (TTL) policy for Reviso's account records. Settings and onboarding data, credits, whitelist state, AI reports and report state, reward intents and reward state, and AdMob server-side verification or fraud-prevention records remain while the account is active. They are deleted as part of completed account deletion.</p>
 
@@ -306,7 +307,7 @@
 
 <p><strong>Deletion-integrity record.</strong> Reviso retains a minimal UID-keyed account-deletion suppression/status record, including status and request, update, and completion timestamps, indefinitely. This record prevents deleted data or delayed reward callbacks from recreating an account and supports resumable, verifiable deletion. It does not contain your flashcards, AI content, settings, credit balance, or email address.</p>
 
-<p><strong>Account deletion process.</strong> Deletion is network-dependent, occurs in stages, and is not instant. The process is designed to resume safely after interruption. It removes the Firebase Auth account, UID-linked settings and onboarding records, credits and whitelist state, AI reports and report state, reward intents and reward state, AdMob SSV transaction records, ordinary local app data, and accessible Drive backups, subject to the exceptions above. See the <a href="https://studywithreviso.in/delete-account.html">Account Deletion page</a> for the complete process.</p>
+<p><strong>Account deletion process.</strong> Deletion is network-dependent, occurs in stages, and is not instant. The process is designed to resume safely after interruption. It removes the Firebase Auth account, UID-linked profile data including date of birth and audience classification, settings and onboarding records, credits and whitelist state, AI reports and report state, reward intents and reward state, AdMob SSV transaction records, ordinary local app data, and accessible Drive backups, subject to the exceptions above. See the <a href="https://studywithreviso.in/delete-account.html">Account Deletion page</a> for the complete process.</p>
 
 <p>You may also request deletion by emailing <a href="mailto:studywithreviso@gmail.com">studywithreviso@gmail.com</a>. Reviso will process a valid email request within 30 days and may require identity verification before acting.</p>
 

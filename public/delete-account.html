@@ -114,7 +114,7 @@
 
 <ul>
   <li><strong>Firebase Authentication:</strong> your Reviso sign-in account and Firebase Auth UID account</li>
-  <li><strong>Profile and settings:</strong> the Firestore <code>users</code> record, including school name, daily goal, study time, onboarding answers and progress, and related timestamps</li>
+  <li><strong>Profile and settings:</strong> the Firestore <code>users</code> record, including date of birth, audience classification, school name, daily goal, study time, onboarding answers and progress, and related timestamps</li>
   <li><strong>Credits and access:</strong> <code>user_credits</code> and <code>whitelisted_users</code> records</li>
   <li><strong>AI reports:</strong> reported AI outputs, report reasons, feature, status, and timestamps in <code>ai_reports</code>, plus per-user report state in <code>ai_report_users</code></li>
   <li><strong>Ad rewards and fraud-prevention data:</strong> <code>ad_reward_intents</code>, per-user state in <code>ad_reward_users</code>, and UID-linked <code>admob_ssv_transactions</code>, including transaction, reward, ad-unit, and callback-processing data</li>
@@ -122,7 +122,7 @@
   <li><strong>Other ordinary local app data:</strong> settings, setup and activation state, the teen or adult audience classification, cached credit and pending reward data, backup timestamps, profile images, migration copies, temporary files, and scheduled notifications</li>
 </ul>
 
-<p>Reviso does not store your exact date of birth, so there is no date-of-birth record to delete. The temporary value used during profile setup is discarded after the App determines the local teen or adult audience classification.</p>
+<p>Your exact date of birth and derived audience classification are deleted with the Firestore <code>users</code> profile. The locally cached audience classification is removed with the other local App data.</p>
 
 <p>There is no Firestore TTL for the listed records while an account is active. The account-deletion process explicitly deletes them.</p>
 
