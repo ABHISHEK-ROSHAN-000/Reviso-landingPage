@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'Turn Textbook Photo into Flashcards — AI Scanning Guide',
   description: 'Photograph any textbook page and turn it into AI flashcards. Works with NCERT, coaching notes, and reference books. The fastest way to build a study deck.',
   openGraph: {
+    type: 'article',
+    url: '/blog/textbook-photo-to-flashcards/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'Turn Textbook Photo into Flashcards — AI Scanning Guide',
     description: 'Photograph any textbook page and get AI flashcards instantly.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Turn Textbook Photo into Flashcards — AI Scanning Guide",
+  "description": "Photograph any textbook page and turn it into AI flashcards. Works with NCERT, coaching notes, and reference books. The fastest way to build a study deck.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/textbook-photo-to-flashcards/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Turn Textbook Photo into Flashcards",
+      "item": "https://studywithreviso.in/blog/textbook-photo-to-flashcards/"
+    }
+  ]
+}
+
 export default function TextbookPhotoToFlashcards() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / How-To</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         Turn a Textbook Photo into Flashcards
@@ -47,5 +105,6 @@ export default function TextbookPhotoToFlashcards() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

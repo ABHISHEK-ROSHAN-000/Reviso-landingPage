@@ -76,7 +76,7 @@ export function AutoScoring() {
           <div className="relative w-[min(80vw,320px)]">
             <div className="fd-card-shadow overflow-hidden rounded-[24px] bg-white">
               <Image
-                src="/reviso-reviewscreen-mockup.png"
+                src="/reviso-reviewscreen-mockup.webp"
                 alt="Reviso AI flashcard review session with auto-scoring and spaced repetition"
                 width={320}
                 height={640}

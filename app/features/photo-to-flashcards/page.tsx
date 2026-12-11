@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Photo to Flashcards — AI Flashcard App with Camera Scan | Reviso',
   description: 'Photograph textbooks, handwritten notes, and NCERT pages. AI converts them into smart flashcards instantly. The best photo-to-card converter for Indian students.',
   openGraph: {
+    type: 'website',
+    url: '/features/photo-to-flashcards/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'Photo to Flashcards — Camera Scan to AI Cards',
     description: 'Photograph your notes and AI generates flashcards instantly. Free for students.',
   },
@@ -13,9 +16,67 @@ export const metadata: Metadata = {
   },
 }
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I photograph a handwritten page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Reviso uses vision AI to read handwriting and convert it into digital text, then generates flashcards from the extracted content."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with NCERT textbook photos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. NCERT textbooks are the primary use case. Photograph any NCERT page and get chapter-specific flashcards generated automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What languages does OCR support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "English and Hindi are supported. Confirm full language support with the Reviso team before relying on other languages."
+      }
+    }
+  ]
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://studywithreviso.in/features/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Photo to Flashcards",
+      "item": "https://studywithreviso.in/features/photo-to-flashcards/"
+    }
+  ]
+}
+
 export default function PhotoToFlashcardsPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PageSection>
         <SectionLabel>Photo to Flashcards</SectionLabel>
         <SectionHeading>

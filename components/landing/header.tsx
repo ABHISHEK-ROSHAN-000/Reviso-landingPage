@@ -15,7 +15,7 @@ const navLinks = [
   { label: "Blog", href: "/blog" },
 ]
 
-const PLAY_URL = "https://play.google.com/store/apps/details?id=com.reviso.app"
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.reviso.app&utm_source=website&utm_medium=organic&utm_campaign=seo"
 
 export function Header() {
   const [open, setOpen] = useState(false)
@@ -25,7 +25,7 @@ export function Header() {
       <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-4 lg:px-9">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
-            src="/Logo.png"
+            src="/Logo.webp"
             alt="Reviso AI flashcard study app logo"
             width={80}
             height={32}
@@ -33,7 +33,7 @@ export function Header() {
             priority
           />
           <Image
-            src="/Branding.png"
+            src="/Branding.webp"
             alt="Reviso AI-powered flashcard learning app branding"
             width={120}
             height={24}

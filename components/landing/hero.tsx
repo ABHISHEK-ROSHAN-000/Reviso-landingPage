@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { CheckItem, StorePillDark } from "./flowdesk-ui"
 
-const PLAY_URL = "https://play.google.com/store/apps/details?id=com.reviso.app"
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.reviso.app&utm_source=website&utm_medium=organic&utm_campaign=seo"
 const logos = ["NEET", "JEE", "UPSC", "NCERT", "CBSE"]
 
 export function Hero() {
@@ -44,7 +44,7 @@ export function Hero() {
           <div className="relative mx-auto w-[min(78vw,280px)] lg:flex lg:min-h-0 lg:w-auto lg:flex-1 lg:items-center lg:justify-center">
             <div className="overflow-hidden rounded-[32px] border-[5px] border-black bg-white shadow-2xl lg:h-full lg:min-h-0 lg:w-auto">
               <Image
-                src="/reviso-homescreen-mockup-half-trans.png"
+                src="/reviso-homescreen-mockup-half-trans.webp"
                 alt="Reviso AI flashcard study dashboard with spaced repetition and progress tracking"
                 width={320}
                 height={640}

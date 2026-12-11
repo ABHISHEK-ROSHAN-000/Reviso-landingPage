@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Pricing — Reviso Is Free | 50 AI Credits Daily',
   description: 'Reviso is free forever. 50 AI generation credits daily, unlimited manual review, ad-supported. No paid tier, no credit card required.',
   openGraph: {
+    type: 'website',
+    url: '/pricing/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'Pricing — Reviso Is Free',
     description: '50 free AI credits daily. No paid tier. No credit card.',
   },
@@ -13,9 +16,30 @@ export const metadata: Metadata = {
   },
 }
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Pricing",
+      "item": "https://studywithreviso.in/pricing/"
+    }
+  ]
+}
+
 export default function PricingPage() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Pricing</SectionLabel>
       <SectionHeading>
         Free forever. No paid tier. No credit card.
@@ -62,7 +86,7 @@ export default function PricingPage() {
           </div>
 
           <a
-            href="https://play.google.com/store/apps/details?id=com.reviso.app"
+            href="https://play.google.com/store/apps/details?id=com.reviso.app&utm_source=website&utm_medium=organic&utm_campaign=seo"
             target="_blank"
             rel="noopener noreferrer"
             className="fd-btn-black mt-8 flex w-full items-center justify-center rounded-[60px] px-6 py-3 text-[16px] font-semibold text-white"
@@ -72,5 +96,6 @@ export default function PricingPage() {
         </div>
       </div>
     </PageSection>
+    </>
   )
 }

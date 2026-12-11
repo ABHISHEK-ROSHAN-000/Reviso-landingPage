@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'Convert NCERT Notes to Flashcards — AI-Powered Guide',
   description: 'Learn how to convert NCERT notes into AI flashcards in seconds. Photograph your NCERT textbook and let AI generate question-answer pairs. Perfect for NEET, JEE & CBSE.',
   openGraph: {
+    type: 'article',
+    url: '/blog/convert-ncert-notes-to-flashcards/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'Convert NCERT Notes to Flashcards — AI-Powered Guide',
     description: 'Turn NCERT textbook pages into AI flashcards. Photograph, generate, review.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Convert NCERT Notes to Flashcards — AI-Powered Guide",
+  "description": "Learn how to convert NCERT notes into AI flashcards in seconds. Photograph your NCERT textbook and let AI generate question-answer pairs. Perfect for NEET, JEE & CBSE.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/convert-ncert-notes-to-flashcards/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Convert NCERT Notes to Flashcards",
+      "item": "https://studywithreviso.in/blog/convert-ncert-notes-to-flashcards/"
+    }
+  ]
+}
+
 export default function ConvertNcertNotesToFlashcards() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / How-To</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         Convert NCERT Notes to Flashcards with AI
@@ -46,5 +104,6 @@ export default function ConvertNcertNotesToFlashcards() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

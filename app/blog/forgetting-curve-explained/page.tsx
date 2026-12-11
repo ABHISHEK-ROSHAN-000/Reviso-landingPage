@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'The Forgetting Curve Explained — Why We Forget and How to Stop It',
   description: 'Ebbinghaus forgetting curve shows we forget 50% of new information within hours. Learn how spaced repetition and active recall can flatten the curve.',
   openGraph: {
+    type: 'article',
+    url: '/blog/forgetting-curve-explained/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'The Forgetting Curve Explained — Why We Forget and How to Stop It',
     description: 'Learn why we forget so fast and how spaced repetition can flatten the forgetting curve.',
   },
@@ -19,12 +22,42 @@ const articleSchema = {
   "@type": "Article",
   "headline": "The Forgetting Curve Explained",
   "description": "Ebbinghaus forgetting curve shows we forget 50% of new information within hours. Spaced repetition is the solution.",
-  "author": { "@type": "Organization", "name": "Reviso" },
+  "author": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in" },
+  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo.png" } },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://studywithreviso.in/blog/forgetting-curve-explained/" },
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The Forgetting Curve Explained",
+      "item": "https://studywithreviso.in/blog/forgetting-curve-explained/"
+    }
+  ]
 }
 
 export default function ForgettingCurveExplained() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <PageSection>
         <SectionLabel>Blog / Study Science</SectionLabel>

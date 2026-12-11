@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'Active Recall vs Spaced Repetition: What Is the Difference?',
   description: 'Active recall and spaced repetition are often confused. Learn what each one is, how they work together, and how to use both for exam preparation.',
   openGraph: {
+    type: 'article',
+    url: '/blog/active-recall-vs-spaced-repetition/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'Active Recall vs Spaced Repetition: What Is the Difference?',
     description: 'Learn how active recall and spaced repetition work together for better exam prep.',
   },
@@ -19,12 +22,42 @@ const articleSchema = {
   "@type": "Article",
   "headline": "Active Recall vs Spaced Repetition: What Is the Difference?",
   "description": "Active recall and spaced repetition are often confused. Learn what each one is and how they work together.",
-  "author": { "@type": "Organization", "name": "Reviso" },
+  "author": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in" },
+  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo.png" } },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://studywithreviso.in/blog/active-recall-vs-spaced-repetition/" },
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Active Recall vs Spaced Repetition: What Is the Difference?",
+      "item": "https://studywithreviso.in/blog/active-recall-vs-spaced-repetition/"
+    }
+  ]
 }
 
 export default function ActiveRecallVsSpacedRepetition() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <PageSection>
         <SectionLabel>Blog / Study Techniques</SectionLabel>

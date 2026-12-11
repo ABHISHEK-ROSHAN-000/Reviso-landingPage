@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'What Is Spaced Repetition? A Complete Guide for Students',
   description: 'Spaced repetition is a science-backed study technique that schedules review sessions right before you would forget. Learn how it works and how to use it for exams.',
   openGraph: {
+    type: 'article',
+    url: '/blog/what-is-spaced-repetition/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'What Is Spaced Repetition? A Complete Guide',
     description: 'Learn how spaced repetition works and why it is the most efficient way to study.',
   },
@@ -19,12 +22,42 @@ const articleSchema = {
   "@type": "Article",
   "headline": "What Is Spaced Repetition? A Complete Guide for Students",
   "description": "Spaced repetition is a science-backed study technique that schedules review sessions right before you would forget. Learn how it works.",
-  "author": { "@type": "Organization", "name": "Reviso" },
+  "author": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in" },
+  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo.png" } },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://studywithreviso.in/blog/what-is-spaced-repetition/" },
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What Is Spaced Repetition? A Complete Guide for Students",
+      "item": "https://studywithreviso.in/blog/what-is-spaced-repetition/"
+    }
+  ]
 }
 
 export default function WhatIsSpacedRepetition() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <PageSection>
         <SectionLabel>Blog / Study Techniques</SectionLabel>

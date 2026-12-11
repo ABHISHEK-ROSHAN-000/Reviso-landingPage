@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'FSRS vs SM-2 — Which Spaced Repetition Algorithm Is Better?',
   description: 'Compare FSRS and SM-2 spaced repetition algorithms. FSRS is 15-30% more efficient, adapts to individual memory, and is now used by both Anki and Reviso.',
   openGraph: {
+    type: 'article',
+    url: '/blog/fsrs-vs-sm2/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'FSRS vs SM-2 — Which Spaced Repetition Algorithm Is Better?',
     description: 'Compare FSRS and SM-2. FSRS is 15-30% more efficient and adapts to your memory.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "FSRS vs SM-2 — Which Spaced Repetition Algorithm Is Better?",
+  "description": "Compare FSRS and SM-2 spaced repetition algorithms. FSRS is 15-30% more efficient, adapts to individual memory, and is now used by both Anki and Reviso.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/fsrs-vs-sm2/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "FSRS vs SM-2",
+      "item": "https://studywithreviso.in/blog/fsrs-vs-sm2/"
+    }
+  ]
+}
+
 export default function FsrsVsSm2() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / Study Science</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         FSRS vs SM-2
@@ -59,5 +117,6 @@ export default function FsrsVsSm2() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

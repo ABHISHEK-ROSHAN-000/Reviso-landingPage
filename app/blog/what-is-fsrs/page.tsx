@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'What Is FSRS? Free Spaced Repetition Scheduler Explained',
   description: 'FSRS (Free Spaced Repetition Scheduler) is the algorithm behind modern flashcard apps like Anki and Reviso. Learn how it adapts to your memory and why it beats older algorithms.',
   openGraph: {
+    type: 'article',
+    url: '/blog/what-is-fsrs/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'What Is FSRS? Free Spaced Repetition Scheduler Explained',
     description: 'FSRS adapts to your individual memory. Learn how it works and why it beats SM-2.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What Is FSRS? Free Spaced Repetition Scheduler Explained",
+  "description": "FSRS (Free Spaced Repetition Scheduler) is the algorithm behind modern flashcard apps like Anki and Reviso. Learn how it adapts to your memory and why it beats older algorithms.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/what-is-fsrs/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What Is FSRS? Free Spaced Repetition Scheduler Explained",
+      "item": "https://studywithreviso.in/blog/what-is-fsrs/"
+    }
+  ]
+}
+
 export default function WhatIsFsrs() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / Study Science</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         What Is FSRS?
@@ -40,5 +98,6 @@ export default function WhatIsFsrs() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

@@ -49,7 +49,7 @@ const jsonLd = {
         "priceCurrency": "USD"
       },
       "screenshot": [
-        { "@type": "ImageObject", "url": `${SITE_URL}/reviso-homescreen-mockup-half-trans.png` }
+        { "@type": "ImageObject", "url": `${SITE_URL}/reviso-homescreen-mockup-half-trans.webp` }
       ],
       "featureList": "AI flashcard generation, spaced repetition, progress analytics, adaptive review, image-to-cards, AI answer scoring",
       "author": {

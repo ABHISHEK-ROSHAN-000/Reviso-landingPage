@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'AI Flashcard Generator — Notes to Flashcards Free | Reviso',
   description: 'Turn your notes, NCERT text, and study materials into AI-generated flashcards. Free, no manual card-writing. Built for NEET, JEE, UPSC & CBSE students.',
   openGraph: {
+    type: 'website',
+    url: '/features/ai-flashcard-generator/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'AI Flashcard Generator — Notes to Flashcards Free',
     description: 'Turn notes into AI flashcards instantly. Free for Indian competitive exam prep.',
   },
@@ -13,9 +16,67 @@ export const metadata: Metadata = {
   },
 }
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does Reviso turn my notes into flashcards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reviso uses AI to analyze your input text — it identifies key concepts, definitions, and factual relationships, then generates question-answer pairs. The AI understands context, so cards are meaningful rather than random phrases."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many can I generate free per day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "50 credits per day. Each card generation costs 1 credit. Credits refresh automatically every 24 hours. Manual review is unlimited and always free."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit AI-generated cards afterward?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Generated cards appear in a preview screen where you can edit the question, answer, or delete cards before saving them to your deck."
+      }
+    }
+  ]
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://studywithreviso.in/features/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI Flashcard Generator",
+      "item": "https://studywithreviso.in/features/ai-flashcard-generator/"
+    }
+  ]
+}
+
 export default function AiFlashcardGeneratorPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PageSection>
         <SectionLabel>AI Flashcard Generator</SectionLabel>
         <SectionHeading>

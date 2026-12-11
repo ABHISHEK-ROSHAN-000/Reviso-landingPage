@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'JEE Physics Formula Flashcards — AI-Generated from Your Formula Sheet',
   description: 'Turn your JEE Physics formula sheets into AI-generated flashcards. Photograph, generate, and review with FSRS spaced repetition. Perfect for Main & Advanced.',
   openGraph: {
+    type: 'article',
+    url: '/blog/jee-physics-formula-flashcards/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'JEE Physics Formula Flashcards — AI-Generated',
     description: 'Turn JEE Physics formula sheets into AI flashcards. Photograph, generate, review.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "JEE Physics Formula Flashcards — AI-Generated from Your Formula Sheet",
+  "description": "Turn your JEE Physics formula sheets into AI-generated flashcards. Photograph, generate, and review with FSRS spaced repetition. Perfect for Main & Advanced.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/jee-physics-formula-flashcards/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JEE Physics Formula Flashcards",
+      "item": "https://studywithreviso.in/blog/jee-physics-formula-flashcards/"
+    }
+  ]
+}
+
 export default function JeePhysicsFormulaFlashcards() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / JEE Prep</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         JEE Physics Formula Flashcards
@@ -45,5 +103,6 @@ export default function JeePhysicsFormulaFlashcards() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

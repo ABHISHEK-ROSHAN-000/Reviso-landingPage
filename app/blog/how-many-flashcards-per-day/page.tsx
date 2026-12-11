@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'How Many Flashcards Should I Study Per Day? A Practical Guide',
   description: 'Find your ideal daily flashcard count based on your exam timeline and study intensity. Includes recommendations for NEET, JEE, UPSC, and board exam prep.',
   openGraph: {
+    type: 'article',
+    url: '/blog/how-many-flashcards-per-day/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'How Many Flashcards Should I Study Per Day?',
     description: 'Find your ideal daily flashcard count. Includes recommendations for NEET, JEE, UPSC & boards.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How Many Flashcards Should I Study Per Day? A Practical Guide",
+  "description": "Find your ideal daily flashcard count based on your exam timeline and study intensity. Includes recommendations for NEET, JEE, UPSC, and board exam prep.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/how-many-flashcards-per-day/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How Many Flashcards Should I Study Per Day? A Practical Guide",
+      "item": "https://studywithreviso.in/blog/how-many-flashcards-per-day/"
+    }
+  ]
+}
+
 export default function HowManyFlashcardsPerDay() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / Study Tips</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         How Many Flashcards Should I Study Per Day?
@@ -46,5 +104,6 @@ export default function HowManyFlashcardsPerDay() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

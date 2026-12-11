@@ -1,12 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Stethoscope, Beaker, BookOpen, GraduationCap, Calculator, Brain, FileText } from 'lucide-react'
+import { Stethoscope, Beaker, BookOpen, Calculator } from 'lucide-react'
 import { PageSection, SectionLabel, SectionHeading, SectionSubtext } from '@/components/page-section'
 
 export const metadata: Metadata = {
   title: 'Flashcard App for Competitive Exams India — NEET, JEE, UPSC & More',
   description: 'Exam-specific AI flashcard pages for Indian competitive exams. Turn NCERT notes and textbook photos into smart flashcards with spaced repetition.',
   openGraph: {
+    type: 'website',
+    url: '/for/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'Flashcard App for Competitive Exams India',
     description: 'Exam-specific AI flashcard pages for Indian competitive exams.',
   },
@@ -19,15 +22,31 @@ const exams = [
   { icon: Stethoscope, title: 'NEET Flashcards', href: '/for/neet-flashcards', desc: 'Biology, Physics & Chemistry flashcards from NCERT photos and notes. AI-powered spaced repetition for NEET UG prep.' },
   { icon: Calculator, title: 'JEE Flashcards', href: '/for/jee-flashcards', desc: 'Physics, Chemistry & Maths formula flashcards. Turn formula sheets into smart cards with AI.' },
   { icon: BookOpen, title: 'UPSC Flashcards', href: '/for/upsc-flashcards', desc: 'Current affairs & static GK flashcards. Generate cards from your daily notes automatically.' },
-  { icon: GraduationCap, title: 'CBSE Class 10 & 12', href: '/for/cbse-class-10-flashcards', desc: 'Board exam flashcards across all subjects. NCERT-aligned, AI-generated from your textbooks.' },
-  { icon: Brain, title: 'GATE Flashcards', href: '/for/gate-flashcards', desc: 'Engineering exam flashcards. Anki-compatible FSRS for long-formula retention.' },
-  { icon: Stethoscope, title: 'NEET PG Flashcards', href: '/for/neet-pg-flashcards', desc: 'Medical PG flashcards from case notes and textbooks. AI-generated, FSRS-scheduled.' },
-  { icon: FileText, title: 'CA Exam Flashcards', href: '/for/ca-exam-flashcards', desc: 'CA Foundation & Inter flashcards. Turn study material into AI revision cards.' },
 ]
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Exams",
+      "item": "https://studywithreviso.in/for/"
+    }
+  ]
+}
 
 export default function ForHubPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PageSection>
         <SectionLabel>Exam & Audience Hub</SectionLabel>
         <SectionHeading>

@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'How to Make Flashcards from Notes — AI-Powered Guide',
   description: 'Stop manually writing flashcards. Learn how to turn your notes into AI-generated flashcards in seconds. Perfect for NEET, JEE, UPSC, and board exam prep.',
   openGraph: {
+    type: 'article',
+    url: '/blog/how-to-make-flashcards-from-notes/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'How to Make Flashcards from Notes — AI-Powered Guide',
     description: 'Stop manually writing flashcards. Learn how to turn your notes into AI-generated flashcards in seconds.',
   },
@@ -19,12 +22,42 @@ const articleSchema = {
   "@type": "Article",
   "headline": "How to Make Flashcards from Notes — AI-Powered Guide",
   "description": "Stop manually writing flashcards. Learn how to turn your notes into AI-generated flashcards in seconds.",
-  "author": { "@type": "Organization", "name": "Reviso" },
+  "author": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in" },
+  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo.png" } },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://studywithreviso.in/blog/how-to-make-flashcards-from-notes/" },
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Make Flashcards from Notes",
+      "item": "https://studywithreviso.in/blog/how-to-make-flashcards-from-notes/"
+    }
+  ]
 }
 
 export default function HowToMakeFlashcardsFromNotes() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <PageSection>
         <SectionLabel>Blog / How-To</SectionLabel>

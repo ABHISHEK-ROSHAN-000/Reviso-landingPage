@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     description: 'Reviso is a free AI flashcard app that turns notes, textbook photos, and handwritten pages into smart flashcards for Indian competitive exams.',
     images: [
       {
-        url: '/reviso-homescreen-mockup-og.png',
-        width: 1200,
-        height: 630,
+        url: '/reviso-homescreen-mockup-og.jpg',
+        width: 853,
+        height: 1844,
         alt: 'Reviso AI Flashcard App Interface',
       },
     ],
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Reviso - Free AI Flashcard App',
     description: 'Reviso turns notes into AI flashcards. Free for NEET, JEE, and UPSC prep.',
-    images: ['/reviso-homescreen-mockup-og.png'],
+    images: ['/reviso-homescreen-mockup-og.jpg'],
   },
   robots: {
     index: true,

@@ -2,7 +2,7 @@ import { CheckItem, FlowdeskSection, SectionHeader, Toggle } from "./flowdesk-ui
 
 const tier = { name: "Free", desc: "Start learning with AI flashcards for free. Everything you need to begin studying smarter.", price: "$0", cadence: "/ month", note: "No credit card required", features: ["50 credits / day", "Refreshes every 24hrs", "Spaced repetition system", "Contains ads"], cta: "Get started free" }
 
-const PLAY_URL = "https://play.google.com/store/apps/details?id=com.reviso.app"
+const PLAY_URL = "https://play.google.com/store/apps/details?id=com.reviso.app&utm_source=website&utm_medium=organic&utm_campaign=seo"
 
 export function Pricing() {
   return (

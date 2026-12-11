@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'UPSC Current Affairs Flashcards — Turn Daily Notes into AI Cards',
   description: 'Learn how to turn your daily current affairs notes into AI-powered flashcards for UPSC CSE. Automatic generation, date-tagged review, and FSRS scheduling.',
   openGraph: {
+    type: 'article',
+    url: '/blog/upsc-current-affairs-flashcards/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'UPSC Current Affairs Flashcards — Turn Daily Notes into AI Cards',
     description: 'Turn UPSC current affairs notes into AI flashcards automatically.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "UPSC Current Affairs Flashcards — Turn Daily Notes into AI Cards",
+  "description": "Learn how to turn your daily current affairs notes into AI-powered flashcards for UPSC CSE. Automatic generation, date-tagged review, and FSRS scheduling.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/upsc-current-affairs-flashcards/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "UPSC Current Affairs Flashcards",
+      "item": "https://studywithreviso.in/blog/upsc-current-affairs-flashcards/"
+    }
+  ]
+}
+
 export default function UpscCurrentAffairsFlashcards() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / UPSC Prep</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         UPSC Current Affairs Flashcards with AI
@@ -41,5 +99,6 @@ export default function UpscCurrentAffairsFlashcards() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'AI Answer Scoring — Auto-Graded Flashcard Review | Reviso',
   description: 'Type your answer during flashcard review. AI scores it automatically and converts to a spaced-repetition rating. The only flashcard app with AI-graded written answers for Indian exams.',
   openGraph: {
+    type: 'website',
+    url: '/features/ai-answer-scoring/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'AI Answer Scoring — Auto-Graded Flashcard Review',
     description: 'Type your answer. AI scores it. The most defensible feature in the Reviso app.',
   },
@@ -13,9 +16,67 @@ export const metadata: Metadata = {
   },
 }
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does AI grading actually work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reviso uses semantic matching — it compares the meaning of your typed answer to the expected answer. It understands synonyms, paraphrasing, and partial correctness. Your answer does not need to be word-for-word identical to get full credit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it more accurate than self-grading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For most students, yes. The AI is consistent — it applies the same criteria every time. Self-grading varies based on mood, confidence, and how recently you saw the material. The AI removes that variability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I override the AI score if I disagree?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After the AI scores your answer, you can manually adjust the rating if you feel the AI was too generous or too strict."
+      }
+    }
+  ]
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://studywithreviso.in/features/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI Answer Scoring",
+      "item": "https://studywithreviso.in/features/ai-answer-scoring/"
+    }
+  ]
+}
+
 export default function AiAnswerScoringPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PageSection>
         <SectionLabel>AI Answer Scoring</SectionLabel>
         <SectionHeading>

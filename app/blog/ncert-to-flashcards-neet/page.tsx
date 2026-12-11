@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'NCERT to Flashcards for NEET — Complete Chapter-by-Chapter Guide',
   description: 'Convert every NCERT Biology, Chemistry, and Physics chapter into AI flashcards for NEET UG. Chapter-by-chapter guide with the fastest generation workflow.',
   openGraph: {
+    type: 'article',
+    url: '/blog/ncert-to-flashcards-neet/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'NCERT to Flashcards for NEET — Chapter-by-Chapter Guide',
     description: 'Convert NCERT Biology, Chemistry, Physics into AI flashcards for NEET.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "NCERT to Flashcards for NEET — Complete Chapter-by-Chapter Guide",
+  "description": "Convert every NCERT Biology, Chemistry, and Physics chapter into AI flashcards for NEET UG. Chapter-by-chapter guide with the fastest generation workflow.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/ncert-to-flashcards-neet/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "NCERT to Flashcards for NEET",
+      "item": "https://studywithreviso.in/blog/ncert-to-flashcards-neet/"
+    }
+  ]
+}
+
 export default function NcertToFlashcardsNeet() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / NEET Prep</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         NCERT to Flashcards for NEET
@@ -43,5 +101,6 @@ export default function NcertToFlashcardsNeet() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

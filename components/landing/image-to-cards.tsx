@@ -23,7 +23,7 @@ export function ImageToCards() {
           <div className="relative w-[min(80vw,320px)]">
             <div className="fd-card-shadow overflow-hidden rounded-[24px] bg-white">
               <Image
-                src="/reviso-cardselectionpage-mockup.png"
+                src="/reviso-cardselectionpage-mockup.webp"
                 alt="Reviso AI flashcard generation from images and notes for smarter studying"
                 width={320}
                 height={640}

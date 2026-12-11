@@ -38,7 +38,7 @@ export function HowItWorks() {
         <div className="relative w-[min(64vw,220px)] shrink-0">
           <div className="overflow-hidden rounded-[24px] border-[5px] border-black bg-white">
             <Image
-              src="/reviso-homescreen-mockup.png"
+              src="/reviso-homescreen-mockup.webp"
               alt="Reviso AI flashcard study app with spaced repetition and progress tracking dashboard"
               width={320}
               height={640}

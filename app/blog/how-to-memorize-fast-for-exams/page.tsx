@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'How to Memorize Fast for Exams — Science-Backed Study Methods',
   description: 'Learn how to memorize fast for competitive exams using active recall, spaced repetition, and AI-powered flashcard generation. Techniques for NEET, JEE, UPSC & boards.',
   openGraph: {
+    type: 'article',
+    url: '/blog/how-to-memorize-fast-for-exams/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'How to Memorize Fast for Exams — Science-Backed Study Methods',
     description: 'Memorize faster with active recall, spaced repetition, and AI flashcards.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Memorize Fast for Exams — Science-Backed Study Methods",
+  "description": "Learn how to memorize fast for competitive exams using active recall, spaced repetition, and AI-powered flashcard generation. Techniques for NEET, JEE, UPSC & boards.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/how-to-memorize-fast-for-exams/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Memorize Fast for Exams",
+      "item": "https://studywithreviso.in/blog/how-to-memorize-fast-for-exams/"
+    }
+  ]
+}
+
 export default function HowToMemorizeFastForExams() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / Study Techniques</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         How to Memorize Fast for Exams
@@ -45,5 +103,6 @@ export default function HowToMemorizeFastForExams() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

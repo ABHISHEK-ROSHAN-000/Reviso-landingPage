@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'Features — AI Flashcard Generator, Photo to Cards, AI Scoring & More',
   description: 'Explore Reviso features: AI flashcard generation from notes and photos, AI answer scoring, FSRS spaced repetition, and study analytics. Built for Indian competitive exams.',
   openGraph: {
+    type: 'website',
+    url: '/features/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'Reviso Features — AI-Powered Flashcard Learning',
     description: 'AI flashcard generation, photo-to-cards, AI answer scoring, and FSRS spaced repetition.',
   },
@@ -22,9 +25,30 @@ const features = [
   { icon: BarChart3, title: 'Spaced Repetition (FSRS)', href: '/features/spaced-repetition-fsrs', desc: 'The same algorithm Anki uses. Cards resurface right before you would forget them.' },
 ]
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://studywithreviso.in/features/"
+    }
+  ]
+}
+
 export default function FeaturesHubPage() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Features</SectionLabel>
       <SectionHeading>
         Everything you need to <span>remember more</span>, study less.
@@ -48,5 +72,6 @@ export default function FeaturesHubPage() {
         ))}
       </div>
     </PageSection>
+    </>
   )
 }

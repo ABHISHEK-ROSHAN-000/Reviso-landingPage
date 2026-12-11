@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'Active Recall Techniques for NEET — Study Strategies That Work',
   description: 'Learn active recall techniques specifically tailored for NEET UG preparation. How to use flashcards, self-testing, and AI scoring for Biology, Chemistry, and Physics.',
   openGraph: {
+    type: 'article',
+    url: '/blog/active-recall-for-neet/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'Active Recall Techniques for NEET — Study Strategies That Work',
     description: 'Active recall techniques tailored for NEET UG. Flashcards, self-testing, and AI scoring.',
   },
@@ -14,9 +17,64 @@ export const metadata: Metadata = {
   },
 }
 
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Active Recall Techniques for NEET — Study Strategies That Work",
+  "description": "Learn active recall techniques specifically tailored for NEET UG preparation. How to use flashcards, self-testing, and AI scoring for Biology, Chemistry, and Physics.",
+  "author": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Reviso",
+    "url": "https://studywithreviso.in",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://studywithreviso.in/Logo.png"
+    }
+  },
+  "datePublished": "2026-07-26",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://studywithreviso.in/blog/active-recall-for-neet/"
+  }
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Active Recall Techniques for NEET",
+      "item": "https://studywithreviso.in/blog/active-recall-for-neet/"
+    }
+  ]
+}
+
 export default function ActiveRecallForNeet() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog / NEET Prep</SectionLabel>
       <h1 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
         Active Recall Techniques for NEET
@@ -42,5 +100,6 @@ export default function ActiveRecallForNeet() {
         </p>
       </div>
     </PageSection>
+    </>
   )
 }

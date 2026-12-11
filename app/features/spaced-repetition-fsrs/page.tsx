@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'FSRS Flashcard App — Anki-Compatible Spaced Repetition | Reviso',
   description: 'Reviso uses the same FSRS algorithm Anki does. Anki-compatible spaced repetition with AI-generated flashcards. Free, no card-creation cost.',
   openGraph: {
+    type: 'website',
+    url: '/features/spaced-repetition-fsrs/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'FSRS Flashcard App — Anki-Compatible Spaced Repetition',
     description: 'The same FSRS algorithm Anki uses, with AI-generated flashcards. Free.',
   },
@@ -13,9 +16,59 @@ export const metadata: Metadata = {
   },
 }
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is FSRS and how is it different from Anki old SM-2 algorithm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FSRS (Free Spaced Repetition Scheduler) is a modern algorithm that adapts to your individual memory. It is 15-30% more efficient than SM-2 — meaning fewer reviews for the same retention. Anki itself switched from SM-2 to FSRS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I import or export Anki decks from Reviso?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reviso is built on the same FSRS algorithm as Anki, making it scheduling-compatible. Support for direct .apkg import is coming soon. Currently, you generate cards within Reviso from your notes and photos."
+      }
+    }
+  ]
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Features",
+      "item": "https://studywithreviso.in/features/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Spaced Repetition (FSRS)",
+      "item": "https://studywithreviso.in/features/spaced-repetition-fsrs/"
+    }
+  ]
+}
+
 export default function SpacedRepetitionFsrsPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PageSection>
         <SectionLabel>Spaced Repetition with FSRS</SectionLabel>
         <SectionHeading>

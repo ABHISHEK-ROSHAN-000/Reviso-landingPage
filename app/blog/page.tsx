@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'Blog — Study Tips, Flashcard Guides & Exam Prep Strategies',
   description: 'Learn how to study smarter with AI flashcards, spaced repetition, and active recall. NEET, JEE, UPSC, and CBSE exam prep guides.',
   openGraph: {
+    type: 'website',
+    url: '/blog/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'Reviso Blog — Study Smarter with AI Flashcards',
     description: 'Study tips, flashcard guides, and exam prep strategies for Indian competitive exams.',
   },
@@ -33,9 +36,134 @@ const posts = [
   { title: 'Best App for NEET Revision', href: '/blog/best-apps-neet-revision', desc: 'Reviso, czed, FlashGenius, and other NEET revision apps compared.', tag: 'NEET Prep' },
 ]
 
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "What Is Spaced Repetition?",
+      "url": "https://studywithreviso.in/blog/what-is-spaced-repetition/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Active Recall vs Spaced Repetition",
+      "url": "https://studywithreviso.in/blog/active-recall-vs-spaced-repetition/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Make Flashcards from Notes",
+      "url": "https://studywithreviso.in/blog/how-to-make-flashcards-from-notes/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "The Forgetting Curve Explained",
+      "url": "https://studywithreviso.in/blog/forgetting-curve-explained/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Spaced Repetition for NEET",
+      "url": "https://studywithreviso.in/blog/spaced-repetition-for-neet/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Convert NCERT Notes to Flashcards",
+      "url": "https://studywithreviso.in/blog/convert-ncert-notes-to-flashcards/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "NCERT to Flashcards for NEET",
+      "url": "https://studywithreviso.in/blog/ncert-to-flashcards-neet/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Active Recall Techniques for NEET",
+      "url": "https://studywithreviso.in/blog/active-recall-for-neet/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "How to Memorize Fast for Exams",
+      "url": "https://studywithreviso.in/blog/how-to-memorize-fast-for-exams/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Turn a Textbook Photo into Flashcards",
+      "url": "https://studywithreviso.in/blog/textbook-photo-to-flashcards/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "UPSC Current Affairs Flashcards",
+      "url": "https://studywithreviso.in/blog/upsc-current-affairs-flashcards/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "JEE Physics Formula Flashcards",
+      "url": "https://studywithreviso.in/blog/jee-physics-formula-flashcards/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "What Is FSRS?",
+      "url": "https://studywithreviso.in/blog/what-is-fsrs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "FSRS vs SM-2",
+      "url": "https://studywithreviso.in/blog/fsrs-vs-sm2/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "How Many Flashcards Per Day?",
+      "url": "https://studywithreviso.in/blog/how-many-flashcards-per-day/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "name": "Best App for NEET Revision",
+      "url": "https://studywithreviso.in/blog/best-apps-neet-revision/"
+    }
+  ]
+}
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://studywithreviso.in/blog/"
+    }
+  ]
+}
+
 export default function BlogIndexPage() {
   return (
-    <PageSection>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <PageSection>
       <SectionLabel>Blog</SectionLabel>
       <SectionHeading>
         Study smarter with flashcard science.
@@ -54,5 +182,6 @@ export default function BlogIndexPage() {
         ))}
       </div>
     </PageSection>
+    </>
   )
 }

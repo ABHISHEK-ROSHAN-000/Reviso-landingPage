@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'FAQ — Frequently Asked Questions About Reviso',
   description: 'Answers to common questions about Reviso: Is it free? How does AI flashcard generation work? Does it work for NEET/JEE/UPSC? What is FSRS?',
   openGraph: {
+    type: 'website',
+    url: '/faq/',
+    images: [{ url: '/reviso-homescreen-mockup-og.jpg', width: 853, height: 1844, alt: 'Reviso AI flashcard app' }],
     title: 'FAQ — Frequently Asked Questions About Reviso',
     description: 'Is Reviso free? How does AI scoring work? Answers to common questions.',
   },
@@ -84,9 +87,29 @@ const faqItems = [
   { q: 'What makes Reviso different from other flashcard apps?', a: 'Reviso uniquely combines AI-generated cards from photos, AI-graded answer scoring during review, and FSRS spaced repetition. No other India-focused flashcard app has all three.' },
 ]
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://studywithreviso.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "FAQ",
+      "item": "https://studywithreviso.in/faq/"
+    }
+  ]
+}
+
 export default function FaqPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

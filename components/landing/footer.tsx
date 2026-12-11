@@ -6,6 +6,8 @@ const links = [
   { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/faq" },
   { label: "Blog", href: "/blog" },
+  { label: "Reviso vs Anki", href: "/compare/reviso-vs-anki" },
+  { label: "Reviso vs czed", href: "/compare/reviso-vs-czed" },
 ]
 
 export function Footer() {
@@ -13,7 +15,7 @@ export function Footer() {
     <footer className="bg-white px-5 pb-8 pt-4 sm:px-8 lg:px-9">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-5 md:flex-row">
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/Logo.png" alt="Reviso logo" width={32} height={32} className="h-7 w-auto select-none" />
+          <Image src="/Logo.webp" alt="Reviso logo" width={32} height={32} className="h-7 w-auto select-none" />
           <span className="text-[18px] font-bold tracking-[-0.02em] text-black">Reviso</span>
         </Link>
         <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
