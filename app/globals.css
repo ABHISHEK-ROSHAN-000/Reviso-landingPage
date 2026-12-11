@@ -130,9 +130,10 @@
   }
   .fd-marquee-track {
     animation: fd-marquee 32s linear infinite;
+    will-change: transform;
   }
   .fd-edge-fade-x {
-    mask-image: linear-gradient(90deg, #fff 0%, transparent 9.9%, transparent 90.5%, #fff 100%);
-    -webkit-mask-image: linear-gradient(90deg, #fff 0%, transparent 9.9%, transparent 90.5%, #fff 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #fff 9.9%, #fff 90.5%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #fff 9.9%, #fff 90.5%, transparent 100%);
   }
 }
