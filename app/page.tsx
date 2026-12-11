@@ -64,7 +64,7 @@ const jsonLd = {
       "url": SITE_URL,
       "logo": {
         "@type": "ImageObject",
-        "url": `${SITE_URL}/Logo.png`
+        "url": `${SITE_URL}/Logo-black.webp`
       },
       "sameAs": []
     },

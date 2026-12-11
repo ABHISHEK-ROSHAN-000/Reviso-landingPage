@@ -23,7 +23,7 @@ const articleSchema = {
   "headline": "What Is Spaced Repetition? A Complete Guide for Students",
   "description": "Spaced repetition is a science-backed study technique that schedules review sessions right before you would forget. Learn how it works.",
   "author": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in" },
-  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo.png" } },
+  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo-black.webp" } },
   "datePublished": "2026-07-26",
   "dateModified": "2026-12-11",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://studywithreviso.in/blog/what-is-spaced-repetition/" },

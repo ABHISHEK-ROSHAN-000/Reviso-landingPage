@@ -23,7 +23,7 @@ const articleSchema = {
   "headline": "Spaced Repetition for NEET — The Ultimate Memory Strategy",
   "description": "How to use spaced repetition for NEET UG preparation with FSRS.",
   "author": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in" },
-  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo.png" } },
+  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo-black.webp" } },
   "datePublished": "2026-07-26",
   "dateModified": "2026-12-11",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://studywithreviso.in/blog/spaced-repetition-for-neet/" },

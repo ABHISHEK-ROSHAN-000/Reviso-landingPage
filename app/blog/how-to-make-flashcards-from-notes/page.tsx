@@ -23,7 +23,7 @@ const articleSchema = {
   "headline": "How to Make Flashcards from Notes — AI-Powered Guide",
   "description": "Stop manually writing flashcards. Learn how to turn your notes into AI-generated flashcards in seconds.",
   "author": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in" },
-  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo.png" } },
+  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo-black.webp" } },
   "datePublished": "2026-07-26",
   "dateModified": "2026-12-11",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://studywithreviso.in/blog/how-to-make-flashcards-from-notes/" },

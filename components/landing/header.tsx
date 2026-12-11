@@ -25,19 +25,19 @@ export function Header() {
       <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-6 py-4 lg:px-9">
         <Link href="/" className="flex shrink-0 items-center gap-3">
           <Image
-            src="/Logo.webp"
+            src="/Logo-black.webp"
             alt="Reviso AI flashcard study app logo"
-            width={80}
-            height={32}
-            className="block h-8 w-auto select-none sm:h-9"
+            width={256}
+            height={296}
+            className="block h-7 w-auto select-none sm:h-8"
             priority
           />
           <Image
-            src="/Branding.webp"
+            src="/Branding-black.webp"
             alt="Reviso AI-powered flashcard learning app branding"
-            width={120}
-            height={24}
-            className="block h-3.5 w-auto select-none"
+            width={800}
+            height={157}
+            className="block h-[18px] w-auto select-none sm:h-5"
             priority
           />
         </Link>

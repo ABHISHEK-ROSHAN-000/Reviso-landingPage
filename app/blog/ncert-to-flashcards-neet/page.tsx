@@ -33,7 +33,7 @@ const articleSchema = {
     "url": "https://studywithreviso.in",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://studywithreviso.in/Logo.png"
+      "url": "https://studywithreviso.in/Logo-black.webp"
     }
   },
   "datePublished": "2026-07-26",

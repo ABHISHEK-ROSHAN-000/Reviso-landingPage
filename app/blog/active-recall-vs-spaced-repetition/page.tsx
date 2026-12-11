@@ -23,7 +23,7 @@ const articleSchema = {
   "headline": "Active Recall vs Spaced Repetition: What Is the Difference?",
   "description": "Active recall and spaced repetition are often confused. Learn what each one is and how they work together.",
   "author": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in" },
-  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo.png" } },
+  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo-black.webp" } },
   "datePublished": "2026-07-26",
   "dateModified": "2026-12-11",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://studywithreviso.in/blog/active-recall-vs-spaced-repetition/" },

@@ -23,7 +23,7 @@ const articleSchema = {
   "headline": "The Forgetting Curve Explained",
   "description": "Ebbinghaus forgetting curve shows we forget 50% of new information within hours. Spaced repetition is the solution.",
   "author": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in" },
-  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo.png" } },
+  "publisher": { "@type": "Organization", "name": "Reviso", "url": "https://studywithreviso.in", "logo": { "@type": "ImageObject", "url": "https://studywithreviso.in/Logo-black.webp" } },
   "datePublished": "2026-07-26",
   "dateModified": "2026-12-11",
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://studywithreviso.in/blog/forgetting-curve-explained/" },
