@@ -1,3 +1,48 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "slug": "jee-main-45-days-revision-plan",
+      "title": "JEE Main Revision in 45 Days: Formula Flashcards Plan for Physics, Chemistry & Maths",
+      "metaDescription": "Revise for JEE Main in 45 days with formula flashcards from your formula sheets and notes. Physics, Chemistry and Maths spaced-repetition plan for the final stretch.",
+      "exam": "JEE",
+      "targetKeyword": "jee main 45 days revision plan",
+      "outline": [
+        "Why the last 45 days are for revision, not new concepts",
+        "Physics: turn formula sheets into recall flashcards",
+        "Chemistry: inorganic trends, named reactions and exceptions as cards",
+        "Maths: theorem and formula revision without re-solving everything",
+        "The daily 45-minute FSRS revision routine",
+        "Last 7 days checklist before the exam"
+      ],
+      "internalLinks": [
+        "/for/jee-flashcards",
+        "/blog/jee-physics-formula-flashcards",
+        "/features/ai-flashcard-generator",
+        "/compare/reviso-vs-anki"
+      ],
+      "status": "approved"
+    },
+    {
+      "slug": "cbse-class-12-ncert-flashcards-revision",
+      "title": "CBSE Class 12 Board Revision with NCERT Flashcards: Subject-Wise Plan",
+      "metaDescription": "Revise for CBSE Class 12 boards with NCERT flashcards for Physics, Chemistry, Biology and Maths. Turn textbook pages and notes into spaced-repetition revision cards.",
+      "exam": "CBSE",
+      "targetKeyword": "cbse class 12 revision with ncert flashcards",
+      "outline": [
+        "Why NCERT alone decides most board answers",
+        "Physics: derivations and formula cards from NCERT",
+        "Chemistry: reactions, mechanisms and named reactions as cards",
+        "Biology: diagram and terminology revision with flashcards",
+        "Maths: formula and theorem recall plan",
+        "A 30-day revision timetable before the boards"
+      ],
+      "internalLinks": [
+        "/blog/convert-ncert-notes-to-flashcards",
+        "/blog/how-to-memorize-fast-for-exams",
+        "/features/photo-to-flashcards",
+        "/features/spaced-repetition-fsrs"
+      ],
+      "status": "approved"
+    }
+  ]
 }
